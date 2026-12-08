@@ -745,6 +745,22 @@ h2{font-size:16px;letter-spacing:.14em;font-weight:700;color:var(--ink)}
     </div>
   </div>
 
+  <div class="mask glob" id="matMask">
+    <div class="rcard">
+      <div class="rtitle">材 料 详 情</div>
+      <div style="text-align:center;margin-top:6px">
+        <div id="matIc" style="font-size:34px;line-height:1.3;color:var(--gold)">❖</div>
+        <div id="matName" style="font-size:18px;font-weight:800;margin-top:2px">—</div>
+        <div id="matTag" style="font-size:11px;letter-spacing:.12em;color:var(--soft);margin-top:4px">—</div>
+      </div>
+      <div id="matDesc" style="font-size:12.5px;line-height:1.9;color:var(--soft);margin-top:12px">—</div>
+      <div id="matSrc" style="font-size:11px;color:var(--mut);margin-top:10px">—</div>
+      <div class="racts">
+        <button class="btn ghost" id="matClose">关 闭</button>
+      </div>
+    </div>
+  </div>
+
   <div class="mask glob" id="dexMask">
     <div class="rcard">
       <div class="rtitle">图 鉴 · 百 科</div>
@@ -1025,6 +1041,13 @@ var BONE_PARTS = [
   {k:'lleg',  n:'左腿骨'},
   {k:'rleg',  n:'右腿骨'}
 ];
+var MAT_INFO = {
+  pifu: ['兽皮','❖','魂兽外皮','魂兽身上剥下的整张皮，韧而不腐，缝制内甲、护具的底料。','外围与深处猎场常见'],
+  xue:  ['魂兽血','◆','残余魂力的血','蕴含未散魂力的血液，可淬炼体魄，也是诸多秘法的引子。','击杀任意魂兽掉落'],
+  gu:   ['魂骨碎片','◈','魂骨残片','完整魂骨崩碎后的残片，攒够份数可拼合出新的魂骨。','猎场深处与核心更易出'],
+  jing: ['魂晶','◇','魂力凝结','魂兽魂力凝结的晶体，最通用的修炼资源，也是交易的硬通货。','核心猎场稳定掉落'],
+  cao:  ['仙草','✿','天地灵植','天地灵秀所钟，一株可洗筋伐髓，多藏于极北与落日森林深处。','稀世之物，可遇不可求']
+};
 var ENEMY_NAMES = ['幽冥狼','铁甲犀','赤炎豹','风刃雕','玄水蛇','石甲熊','雷纹虎','噬魂蛛','金背蝎'];
 var MATS = [
   {id:'pifu', n:'兽皮', ic:'❖'},
@@ -1596,10 +1619,22 @@ function renderBag(){
   keys.forEach(function(k){
     var m = MATS.filter(function(x){ return x.id === k; })[0];
     if(!m) return;
-    html += '<div class="slot"><div class="ic">'+m.ic+'</div><div class="nm">'+m.n+'</div><div class="qt">'+S.bag[k]+'</div></div>';
+    html += '<div class="slot" data-m="'+k+'" style="cursor:pointer"><div class="ic">'+m.ic+'</div><div class="nm">'+m.n+'</div><div class="qt">'+S.bag[k]+'</div></div>';
   });
   if(!keys.length) html = '<div class="empty" style="grid-column:1/-1">暂无材料</div>';
   $('#bagGrid').innerHTML = html;
+  Array.prototype.forEach.call($('#bagGrid').querySelectorAll('[data-m]'), function(el){
+    el.onclick = function(){ openMat(el.getAttribute('data-m')); };
+  });
+}
+function openMat(k){
+  var m = MAT_INFO[k]; if(!m) return;
+  $('#matIc').textContent = m[1];
+  $('#matName').textContent = m[0];
+  $('#matTag').textContent = m[2];
+  $('#matDesc').textContent = m[3];
+  $('#matSrc').textContent = '来源：' + m[4] + '　持有：' + ((S.bag[k]||0)) + ' 个';
+  $('#matMask').classList.add('on');
 }
 
 function renderMap(){
@@ -2429,6 +2464,8 @@ $('#btnAwaken').onclick = doAwaken;
 $('#btnReroll').onclick = function(){ if(pending) doAwaken(); };
 $('#btnDex').onclick = function(){ dexQ = ''; $('#dexSearch').value = ''; renderCodex(); $('#dexMask').classList.add('on'); };
 $('#dexSearch').oninput = function(){ dexQ = this.value; renderCodex(); };
+$('#matClose').onclick = function(){ $('#matMask').classList.remove('on'); };
+$('#matMask').onclick = function(e){ if(e.target === this) $('#matMask').classList.remove('on'); };
 $('#dexClose').onclick = function(){ $('#dexMask').classList.remove('on'); };
 $('#dexMask').onclick = function(e){ if(e.target === this) $('#dexMask').classList.remove('on'); };
 $('#btnAwCustom').onclick = function(){ openCustom('first'); };
