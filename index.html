@@ -303,6 +303,8 @@ h2{font-size:16px;letter-spacing:.14em;font-weight:700;color:var(--ink)}
 .dexMeta{font-size:10px;color:var(--soft);margin-top:4px;line-height:1.7}
 .dexMeta b{color:var(--ink);font-weight:600}
 .dexNone{font-size:12px;color:var(--soft);padding:26px 0;text-align:center}
+.dexSub{display:flex;gap:5px;overflow-x:auto;padding:8px 0 6px}
+.dexSub .cusbtn{flex:0 0 auto;height:24px;min-width:0;font-size:10.5px;padding:0 7px}
 .dexRow{border-bottom:1px solid rgba(var(--inkrgb),.14);padding:9px 2px}
 .dexRow .dn{font-size:14px;font-weight:800;letter-spacing:.02em}
 .dexRow .dt{font-size:10px;color:var(--mut);margin-left:6px;font-weight:400;letter-spacing:.04em}
@@ -746,9 +748,9 @@ h2{font-size:16px;letter-spacing:.14em;font-weight:700;color:var(--ink)}
   <div class="mask glob" id="dexMask">
     <div class="rcard">
       <div class="rtitle">图 鉴 · 百 科</div>
-      <div class="rbgen" id="dexHead">—</div>
-      <input class="cusname" id="dexSearch" placeholder="搜索名称或关键词" autocomplete="off" style="margin-top:8px">
+      <input class="cusname" id="dexSearch" placeholder="搜索名称或关键词" autocomplete="off" style="margin-top:10px">
       <div class="dexTabs" id="dexTabs"></div>
+      <div class="dexSub" id="dexSub"></div>
       <div class="dexGrid" id="dexGrid"></div>
       <div class="racts">
         <button class="btn ghost" id="dexClose">关 闭</button>
@@ -1710,86 +1712,85 @@ function renderPending(){
 }
 
 /* ---- 图鉴：百科 ---- */
-var codexF = 'wu', dexQ = '';
+var codexF = 'wu', dexSub = '', dexQ = '';
 var ENCY_CATS = [['wu','武魂'],['shou','魂兽'],['gu','魂骨'],['cai','材料'],['qi','神器'],['wei','神位']];
 var ENCY_SHO = [
-  ['幽冥狼','暗 · 外围 100~600 年','群居夜行的猎食者，嗅觉极敏，常成队包抄猎物；单体不强，成群时极难脱身。'],
-  ['铁甲犀','土 · 外围 100~600 年','背甲厚逾寸铁，正面冲撞可将大树连根撞断，弱点在腹下软皮。'],
-  ['赤炎豹','火 · 外围 100~600 年','爆发极猛的短距猎手，扑击时周身带火，善于一击远遁。'],
-  ['风刃雕','风 · 外围 100~600 年','高空盘旋的猛禽，翅展丈余，俯冲时羽翼化为风刃，专割喉颈。'],
-  ['玄水蛇','水 · 深处 3000~9999 年','潜于寒潭的巨蛇，毒液可麻痹魂力运转，鳞片湿滑极难着力。'],
-  ['石甲熊','土 · 深处 3000~9999 年','以山岩为巢的力量型魂兽，怒时以掌击地，震波可乱人重心。'],
-  ['雷纹虎','雷 · 核心 1万~3万年','虎身雷纹，行动伴随电光，爪击带麻痹；发怒时周身雷弧成罩。'],
-  ['噬魂蛛','精神 · 核心 1万~3万年','结网于古木之间，蛛丝能牵动魂力，专噬精神，被缠者魂力外泄。'],
-  ['金背蝎','金 · 核心 1万~3万年','背甲如金铁，尾钩含破甲之毒，一击可洞穿同阶魂骨。']
+  ['幽冥狼','暗属性 · 外围 100~600 年','群居夜行的猎食者，嗅觉极敏，常成队包抄猎物；单体不强，成群时极难脱身。','外围'],
+  ['铁甲犀','土属性 · 外围 100~600 年','背甲厚逾寸铁，正面冲撞可将大树连根撞断，弱点在腹下软皮。','外围'],
+  ['赤炎豹','火属性 · 外围 100~600 年','爆发极猛的短距猎手，扑击时周身带火，善于一击远遁。','外围'],
+  ['风刃雕','风属性 · 外围 100~600 年','高空盘旋的猛禽，翅展丈余，俯冲时羽翼化为风刃，专割喉颈。','外围'],
+  ['玄水蛇','水属性 · 深处 3000~9999 年','潜于寒潭的巨蛇，毒液可麻痹魂力运转，鳞片湿滑极难着力。','深处'],
+  ['石甲熊','土属性 · 深处 3000~9999 年','以山岩为巢的力量型魂兽，怒时以掌击地，震波可乱人重心。','深处'],
+  ['雷纹虎','雷属性 · 核心 1万~3万年','虎身雷纹，行动伴随电光，爪击带麻痹；发怒时周身雷弧成罩。','核心'],
+  ['噬魂蛛','精神属性 · 核心 1万~3万年','结网于古木之间，蛛丝能牵动魂力，专噬精神，被缠者魂力外泄。','核心'],
+  ['金背蝎','金属性 · 核心 1万~3万年','背甲如金铁，尾钩含破甲之毒，一击可洞穿同阶魂骨。','核心']
 ];
 var ENCY_GU = [
-  ['头骨','爆率 18% · 3 万年档','主精神与暴击，魂师的头骨决定精神力的上限，也最难得。'],
-  ['躯干骨','爆率 18% · 3 万年档','主生命与防御，六块魂骨中最厚重的一块，承载魂力主干。'],
-  ['左臂骨 / 右臂骨','爆率 18% · 3 万年档','主攻击，出手一侧的臂骨直接放大魂技威力。'],
-  ['左腿骨 / 右腿骨','爆率 18% · 3 万年档','主速度，腿骨决定步法与身法的极限。']
+  ['头骨','爆率 18% · 3 万年档','主精神与暴击，魂师的头骨决定精神力的上限，也最难得。','头'],
+  ['躯干骨','爆率 18% · 3 万年档','主生命与防御，六块魂骨中最厚重的一块，承载魂力主干。','躯干'],
+  ['左臂骨 / 右臂骨','爆率 18% · 3 万年档','主攻击，出手一侧的臂骨直接放大魂技威力。','臂'],
+  ['左腿骨 / 右腿骨','爆率 18% · 3 万年档','主速度，腿骨决定步法与身法的极限。','腿']
 ];
 var ENCY_CAI = [
-  ['兽皮','❖','魂兽外皮，韧而不腐，是缝制内甲与护具的底料。'],
-  ['魂兽血','◆','蕴含残余魂力的血液，可用于淬炼体魄，也是不少秘法的引子。'],
-  ['魂骨碎片','◈','魂骨崩碎后的残片，攒够份数可拼合出完整魂骨。'],
-  ['魂晶','◇','魂兽魂力凝结的晶体，是最通用的修炼资源与交易硬通货。'],
-  ['仙草','✿','天地灵秀所钟，一株便可洗筋伐髓，多生于极北与落日森林深处。']
+  ['兽皮','❖ · 战利品','魂兽外皮，韧而不腐，是缝制内甲与护具的底料。','兽材'],
+  ['魂兽血','◆ · 战利品','蕴含残余魂力的血液，可用于淬炼体魄，也是不少秘法的引子。','兽材'],
+  ['魂骨碎片','◈ · 合成材料','魂骨崩碎后的残片，攒够份数可拼合出完整魂骨。','魂力材料'],
+  ['魂晶','◇ · 通用资源','魂兽魂力凝结的晶体，是最通用的修炼资源与交易硬通货。','魂力材料'],
+  ['仙草','✿ · 灵植','天地灵秀所钟，一株便可洗筋伐髓，多生于极北与落日森林深处。','灵植']
 ];
 var ENCY_QI = [
-  ['海神三叉戟','海神传承神器','黄金三叉戟，重逾万钧，挥动时引动海啸，唯海神九考者可持。'],
-  ['修罗魔剑','修罗神传承神器','血色巨剑，杀气凝而不散，斩落的魂力会被剑身吞噬。'],
-  ['罗刹神镰','罗刹神传承神器','弯镰如月，专断魂力与生机，中者伤口久不愈合。'],
-  ['天使圣剑','天使神传承神器','圣光凝成的长剑，对黑暗与邪祟有压倒性的净化之力。'],
-  ['生命古树之心','生命女神传承神器','一枚青碧心核，可活死人、续残魂，是世间最后的生機。'],
-  ['九宝琉璃盏','九宝琉璃塔终极形态','九彩流转的宝盏，可同时增益九项，亦能反哺持有者。'],
-  ['时空之沙','时空之神传承神器','握沙可缓可疾，倾沙成阵，可短暂改写一域的时间流速。'],
-  ['冰碧帝皇蝎甲','冰神传承神器','以帝皇蝎甲炼成的全身甲，寒气自生，近者血脉冻结。']
+  ['海神三叉戟','海神 · 传承神器','黄金三叉戟，重逾万钧，挥动时引动海啸，唯海神九考者可持。','海神'],
+  ['修罗魔剑','修罗神 · 传承神器','血色巨剑，杀气凝而不散，斩落的魂力会被剑身吞噬。','修罗神'],
+  ['罗刹神镰','罗刹神 · 传承神器','弯镰如月，专断魂力与生机，中者伤口久不愈合。','罗刹神'],
+  ['天使圣剑','天使神 · 传承神器','圣光凝成的长剑，对黑暗与邪祟有压倒性的净化之力。','天使神'],
+  ['生命古树之心','生命女神 · 传承神器','一枚青碧心核，可活死人、续残魂，是世间最后的生机。','生命女神'],
+  ['九宝琉璃盏','九彩神女 · 传承神器','九彩流转的宝盏，可同时增益九项，亦能反哺持有者。','九彩神女'],
+  ['时空之沙','时空之神 · 传承神器','握沙可缓可疾，倾沙成阵，可短暂改写一域的时间流速。','时空之神'],
+  ['冰碧帝皇蝎甲','冰神 · 传承神器','以帝皇蝎甲炼成的全身甲，寒气自生，近者血脉冻结。','冰神']
 ];
 var ENCY_WEI = [
-  ['海神','一级神位 · 海洋权柄','掌四海潮汐与海洋生灵，神考分九考，历三考者方可称海神。'],
-  ['修罗神','一级神位 · 杀伐权柄','执掌杀伐与审判，杀气越重神位越强，极易反噬其主。'],
-  ['罗刹神','一级神位 · 死亡权柄','司掌死亡与恐惧，能号令亡魂，为神界诸神所忌。'],
-  ['天使神','一级神位 · 光明权柄','光明的化身，圣光所至邪祟尽消，与罗刹神世代相敌。'],
-  ['生命女神','一级神位 · 生命权柄','万物生机之源，可治愈近乎一切伤势，却无法挽回已逝之魂。'],
-  ['破坏神','一级神位 · 毁灭权柄','一念可崩山断岳，力量最盛也最难驾驭，须以意志为锁。'],
-  ['食神','二级神位 · 百味权柄','掌天下食材与百味，能以食补魂力，亦能以食杀人。'],
-  ['九彩神女','二级神位 · 九宝权柄','九宝琉璃塔的极致，九彩所照，攻防速皆可增益。'],
-  ['时空之神','二级神位 · 时空权柄','可短暂回溯与加速，代价是自身的寿命与记忆。']
+  ['海神','一级神位 · 海洋权柄','掌四海潮汐与海洋生灵，神考分九考，历三考者方可称海神。','一级'],
+  ['修罗神','一级神位 · 杀伐权柄','执掌杀伐与审判，杀气越重神位越强，极易反噬其主。','一级'],
+  ['罗刹神','一级神位 · 死亡权柄','司掌死亡与恐惧，能号令亡魂，为神界诸神所忌。','一级'],
+  ['天使神','一级神位 · 光明权柄','光明的化身，圣光所至邪祟尽消，与罗刹神世代相敌。','一级'],
+  ['生命女神','一级神位 · 生命权柄','万物生机之源，可治愈近乎一切伤势，却无法挽回已逝之魂。','一级'],
+  ['破坏神','一级神位 · 毁灭权柄','一念可崩山断岳，力量最盛也最难驾驭，须以意志为锁。','一级'],
+  ['食神','二级神位 · 百味权柄','掌天下食材与百味，能以食补魂力，亦能以食杀人。','二级'],
+  ['九彩神女','二级神位 · 九宝权柄','九宝琉璃塔的极致，九彩所照，攻防速皆可增益。','二级'],
+  ['时空之神','二级神位 · 时空权柄','可短暂回溯与加速，代价是自身的寿命与记忆。','二级']
 ];
 function encySkills(el){
   return SKILLS[el].filter(function(x){ return x; }).join('、');
 }
-function encyWu(){
+function encyRows(cat){
   var out = [];
-  for(var ti = TIERS.length - 1; ti >= 0; ti--){
-    POOL[ti].forEach(function(pk){
-      var e2 = EL[pk[1]];
-      out.push([pk[0], e2.n + '属性 · ' + TIERS[ti].k + ' ×' + TIERS[ti].mul.toFixed(2) + ' · 主' + MAIN_CN[e2.main],
-        '被动：' + e2.p + '。真身持续 ' + TIERS[ti].tb + ' 回合。魂技：' + encySkills(pk[1]) + '、武魂真身。', ti]);
-    });
+  if(cat === 'wu'){
+    for(var ti = TIERS.length - 1; ti >= 0; ti--){
+      POOL[ti].forEach(function(pk){
+        var e2 = EL[pk[1]];
+        out.push({n:pk[0], s:e2.n+'属性 · '+TIERS[ti].k+' ×'+TIERS[ti].mul.toFixed(2)+' · 主'+MAIN_CN[e2.main],
+          d:'被动：'+e2.p+'。真身持续 '+TIERS[ti].tb+' 回合。魂技：'+encySkills(pk[1])+'、武魂真身。',
+          q:ti, sub:TIERS[ti].k});
+      });
+    }
+    return out;
   }
+  var src = cat === 'shou' ? ENCY_SHO : cat === 'gu' ? ENCY_GU : cat === 'cai' ? ENCY_CAI : cat === 'qi' ? ENCY_QI : ENCY_WEI;
+  src.forEach(function(r){ out.push({n:r[0], s:r[1], d:r[2], sub:r[3]}); });
   return out;
 }
-function encyList(cat){
-  if(cat === 'wu') return encyWu();
-  if(cat === 'shou') return ENCY_SHO;
-  if(cat === 'gu') return ENCY_GU;
-  if(cat === 'cai') return ENCY_CAI.map(function(x){ return [x[0], x[1], x[2]]; });
-  if(cat === 'qi') return ENCY_QI;
-  if(cat === 'wei') return ENCY_WEI;
-  return [];
-}
-function encyTotal(){
-  var n = 0;
-  ENCY_CATS.forEach(function(c){ n += encyList(c[0]).length; });
-  return n;
-}
-function renderCodex(){
-  var hd = $('#dexHead');
-  if(hd){
-    hd.textContent = ENCY_CATS.map(function(c){ return c[1] + ' ' + encyList(c[0]).length; }).join(' · ');
+function encySubs(cat){
+  var rows = encyRows(cat), map = {}, keys = [];
+  rows.forEach(function(r){ if(!map[r.sub]){ map[r.sub] = 1; keys.push(r.sub); } });
+  if(cat === 'wu'){
+    var ordered = [];
+    for(var i = TIERS.length - 1; i >= 0; i--){ if(map[TIERS[i].k]) ordered.push(TIERS[i].k); }
+    return ordered;
   }
+  return keys;
+}
+function encyTotal(){ var n = 0; ENCY_CATS.forEach(function(c){ n += encyRows(c[0]).length; }); return n; }
+function renderCodex(){
   var pg = $('#dexProg');
   if(pg) pg.textContent = encyTotal() + ' 条';
   var tabs = $('#dexTabs');
@@ -1798,22 +1799,40 @@ function renderCodex(){
       return '<button class="cusbtn' + (codexF === c[0] ? ' on' : '') + '" data-c="' + c[0] + '">' + c[1] + '</button>';
     }).join('');
     Array.prototype.forEach.call(tabs.children, function(b){
-      b.onclick = function(){ codexF = b.getAttribute('data-c'); renderCodex(); };
+      b.onclick = function(){
+        codexF = b.getAttribute('data-c');
+        dexSub = '';
+        renderCodex();
+      };
+    });
+  }
+  var subs = $('#dexSub');
+  if(subs){
+    var arr = encySubs(codexF);
+    var html = '<button class="cusbtn' + (dexSub === '' ? ' on' : '') + '" data-s="">全部</button>';
+    arr.forEach(function(x){
+      html += '<button class="cusbtn' + (dexSub === x ? ' on' : '') + '" data-s="' + x + '">' + x + '</button>';
+    });
+    subs.innerHTML = html;
+    Array.prototype.forEach.call(subs.children, function(b){
+      b.onclick = function(){ dexSub = b.getAttribute('data-s'); renderCodex(); };
     });
   }
   var grid = $('#dexGrid');
   if(!grid) return;
   var q = (dexQ || '').trim();
-  var rows = encyList(codexF).filter(function(r){
+  var rows = encyRows(codexF).filter(function(r){
+    if(dexSub && r.sub !== dexSub) return false;
     if(!q) return true;
-    return (r[0] + r[1] + r[2]).indexOf(q) >= 0;
+    return (r.n + r.s + r.d).indexOf(q) >= 0;
   });
   grid.innerHTML = rows.length ? rows.map(function(r){
-    var col = (typeof r[3] === 'number') ? qcol(r[3]) : 'var(--ink)';
-    return '<div class="dexRow"><span class="dn" style="color:' + col + '">' + r[0] +
-      '</span><span class="dt">' + r[1] + '</span><div class="dd">' + r[2] + '</div></div>';
+    var col = (typeof r.q === 'number') ? qcol(r.q) : 'var(--ink)';
+    return '<div class="dexRow"><span class="dn" style="color:' + col + '">' + r.n +
+      '</span><span class="dt">' + r.s + '</span><div class="dd">' + r.d + '</div></div>';
   }).join('') : '<div class="dexNone">没有找到相关条目</div>';
 }
+
 /* ================= 等级门槛 ================= */
 /* 10 级需第 1 魂环才能到 11，20 级需第 2 魂环，以此类推 */
 function levelCap(){
