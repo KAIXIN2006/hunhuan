@@ -462,7 +462,7 @@ h2{font-size:16px;letter-spacing:.14em;font-weight:700;color:var(--ink)}
       <div style="display:flex;flex-direction:column;gap:8px">
         <button class="btn sealbtn" id="btnAwaken">觉 醒</button>
         <button class="btn ghost" id="btnReroll" style="display:none;font-size:13px;padding:11px">重 新 觉 醒</button>
-        <button class="btn ghost" id="btnAwCustom" style="display:none;font-size:13px;padding:11px">武 魂 库 自 选</button>
+        <button class="btn ghost" id="btnAwCustom" style="display:none;font-size:13px;padding:11px">自 定 义 武 魂</button>
       </div>
     </div>
   </section>
@@ -610,7 +610,7 @@ h2{font-size:16px;letter-spacing:.14em;font-weight:700;color:var(--ink)}
           <div class="racts rbawacts">
             <button class="btn ghost" id="rbAwCancel">取 消</button>
             <button class="btn ghost" id="rbAwRoll">觉 醒</button>
-            <button class="btn ghost" id="rbAwCustom" style="display:none">自 选</button>
+            <button class="btn ghost" id="rbAwCustom" style="display:none">自 定 义</button>
             <button class="btn sealbtn" id="rbAwOk" disabled>重修</button>
           </div>
         </div>
@@ -732,7 +732,7 @@ h2{font-size:16px;letter-spacing:.14em;font-weight:700;color:var(--ink)}
   <div class="mask glob" id="cusMask">
     <div class="rcard">
       <div class="rtitle">自 定 义 武 魂</div>
-      <div class="rbgen">从武魂库中挑选 · 选定即为本世武魂</div>
+      <div class="rbgen">从武魂库中挑选 · 最多选两个（双生武魂）</div>
       <div class="cuspick" id="cusPick">—</div>
       <div class="cuslist" id="cusList"></div>
       <div class="racts">
@@ -1187,28 +1187,51 @@ function syncCustomBtn(){
   if(b1) b1.style.display = (on && pending) ? 'block' : 'none';
   if(b2) b2.style.display = on ? 'block' : 'none';
 }
-var cusMode = null, cusTi = 8, cusIdx = 0;
+var cusMode = null, cusSel = [];
+function cusLabel(pk, ti){
+  return pk[0]+' · '+EL[pk[1]].n+' · '+TIERS[ti].k+' ×'+TIERS[ti].mul.toFixed(2);
+}
+function cusIndexOf(ti, i){
+  for(var k = 0; k < cusSel.length; k++){ if(cusSel[k].ti === ti && cusSel[k].i === i) return k; }
+  return -1;
+}
 function renderCus(){
   var html = '';
   for(var ti = TIERS.length - 1; ti >= 0; ti--){
     html += '<div class="custier">'+TIERS[ti].k+' ×'+TIERS[ti].mul.toFixed(2)+'</div><div class="cusgrid">';
     POOL[ti].forEach(function(pk, i){
-      var on = (ti === cusTi && i === cusIdx);
+      var idx = cusIndexOf(ti, i);
+      var on = idx >= 0;
+      var badge = idx === 0 ? '<small style="color:var(--gold)">主</small>'
+        : (idx === 1 ? '<small style="color:var(--cool)">副</small>' : '');
       html += '<button class="cusbtn'+(on ? ' on' : '')+'" data-ti="'+ti+'" data-i="'+i+
-        '" style="color:'+EL[pk[1]].c+'">'+pk[0]+'</button>';
+        '" style="color:'+EL[pk[1]].c+'">'+pk[0]+badge+'</button>';
     });
     html += '</div>';
   }
   $('#cusList').innerHTML = html;
   Array.prototype.forEach.call($('#cusList').querySelectorAll('.cusbtn'), function(b){
     b.onclick = function(){
-      cusTi = parseInt(b.getAttribute('data-ti'), 10);
-      cusIdx = parseInt(b.getAttribute('data-i'), 10);
+      var ti = parseInt(b.getAttribute('data-ti'), 10), i = parseInt(b.getAttribute('data-i'), 10);
+      var idx = cusIndexOf(ti, i);
+      if(idx >= 0){
+        cusSel.splice(idx, 1);
+      }else if(cusSel.length >= 2){
+        cusSel[1] = {ti:ti, i:i};
+      }else{
+        cusSel.push({ti:ti, i:i});
+      }
       renderCus();
     };
   });
-  var pk = POOL[cusTi][cusIdx];
-  $('#cusPick').textContent = '已选：'+pk[0]+' · '+EL[pk[1]].n+'属性 · '+TIERS[cusTi].k+' ×'+TIERS[cusTi].mul.toFixed(2);
+  if(!cusSel.length){
+    $('#cusPick').textContent = '未选择 · 点武魂入槽，第一个为主武魂';
+  }else{
+    var txt = '主：'+cusLabel(POOL[cusSel[0].ti][cusSel[0].i], cusSel[0].ti);
+    if(cusSel[1]) txt += '　副：'+cusLabel(POOL[cusSel[1].ti][cusSel[1].i], cusSel[1].ti);
+    else txt += '　（再点一个可成双生武魂）';
+    $('#cusPick').textContent = txt;
+  }
 }
 function openCustom(mode){
   if(!customUnlocked()) return;
@@ -1217,16 +1240,20 @@ function openCustom(mode){
   $('#cusMask').classList.add('on');
 }
 function closeCustom(){ $('#cusMask').classList.remove('on'); }
+function cusSoul(k){
+  var it = cusSel[k], pk = POOL[it.ti][it.i];
+  return {name:pk[0], el:pk[1], tierIdx:it.ti, level:1};
+}
 function applyCustom(){
-  var pk = POOL[cusTi][cusIdx];
-  var soul = {name:pk[0], el:pk[1], tierIdx:cusTi, level:1};
+  if(!cusSel.length) return;
+  var a = cusSoul(0), b = cusSel[1] ? cusSoul(1) : null;
   var mode = cusMode;
   closeCustom();
   if(mode === 'rb'){
-    rbAw = {a:soul, b:null, chosen:null};
+    rbAw = {a:a, b:b, chosen:b ? 'a' : null};
     renderRbAw();
   }else{
-    pending = {a:soul, b:null, chosen:null};
+    pending = {a:a, b:b, chosen:b ? 'a' : null};
     renderAwaken();
   }
   syncCustomBtn();
