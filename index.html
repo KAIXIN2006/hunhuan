@@ -303,6 +303,10 @@ h2{font-size:16px;letter-spacing:.14em;font-weight:700;color:var(--ink)}
 .dexMeta{font-size:10px;color:var(--soft);margin-top:4px;line-height:1.7}
 .dexMeta b{color:var(--ink);font-weight:600}
 .dexNone{font-size:12px;color:var(--soft);padding:26px 0;text-align:center}
+.dexRow{border-bottom:1px solid rgba(var(--inkrgb),.14);padding:9px 2px}
+.dexRow .dn{font-size:14px;font-weight:800;letter-spacing:.02em}
+.dexRow .dt{font-size:10px;color:var(--mut);margin-left:6px;font-weight:400;letter-spacing:.04em}
+.dexRow .dd{font-size:11px;line-height:1.75;color:var(--soft);margin-top:4px}
 .mask{position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;
   padding:18px;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .mask.on{display:flex}
@@ -640,8 +644,8 @@ h2{font-size:16px;letter-spacing:.14em;font-weight:700;color:var(--ink)}
       <!-- 更多 -->
       <div class="page" id="p-more">
         <div class="sec">
-          <div class="sec-title"><span>武 魂 图 鉴</span><span id="dexProg">0 / 36</span></div>
-          <div class="hintline">每觉醒一种武魂即记入图鉴，收集后永久保留</div>
+          <div class="sec-title"><span>图 鉴 · 百 科</span><span id="dexProg">—</span></div>
+          <div class="hintline">武魂、魂兽、魂骨、材料、神器、神位，全部资料在此查阅</div>
           <button class="btn ghost sm" id="btnDex" style="margin-top:10px">查 阅 图 鉴</button>
         </div>
         <div class="sec">
@@ -741,8 +745,9 @@ h2{font-size:16px;letter-spacing:.14em;font-weight:700;color:var(--ink)}
 
   <div class="mask glob" id="dexMask">
     <div class="rcard">
-      <div class="rtitle">武 魂 图 鉴</div>
-      <div class="rbgen" id="dexHead">已收集 0 / 36</div>
+      <div class="rtitle">图 鉴 · 百 科</div>
+      <div class="rbgen" id="dexHead">—</div>
+      <input class="cusname" id="dexSearch" placeholder="搜索名称或关键词" autocomplete="off" style="margin-top:8px">
       <div class="dexTabs" id="dexTabs"></div>
       <div class="dexGrid" id="dexGrid"></div>
       <div class="racts">
@@ -1713,56 +1718,111 @@ function renderPending(){
   }
 }
 
-/* ---- 图鉴收集 ---- */
-var codexF = -1;
-function dexAdd(soul){
-  if(!soul || !soul.name || !S) return;
-  if(!S.dex) S.dex = {};
-  if(!S.dex[soul.name]){ S.dex[soul.name] = 1; save(); }
+/* ---- 图鉴：百科 ---- */
+var codexF = 'wu', dexQ = '';
+var ENCY_CATS = [['wu','武魂'],['shou','魂兽'],['gu','魂骨'],['cai','材料'],['qi','神器'],['wei','神位']];
+var ENCY_SHO = [
+  ['幽冥狼','暗 · 外围 100~600 年','群居夜行的猎食者，嗅觉极敏，常成队包抄猎物；单体不强，成群时极难脱身。'],
+  ['铁甲犀','土 · 外围 100~600 年','背甲厚逾寸铁，正面冲撞可将大树连根撞断，弱点在腹下软皮。'],
+  ['赤炎豹','火 · 外围 100~600 年','爆发极猛的短距猎手，扑击时周身带火，善于一击远遁。'],
+  ['风刃雕','风 · 外围 100~600 年','高空盘旋的猛禽，翅展丈余，俯冲时羽翼化为风刃，专割喉颈。'],
+  ['玄水蛇','水 · 深处 3000~9999 年','潜于寒潭的巨蛇，毒液可麻痹魂力运转，鳞片湿滑极难着力。'],
+  ['石甲熊','土 · 深处 3000~9999 年','以山岩为巢的力量型魂兽，怒时以掌击地，震波可乱人重心。'],
+  ['雷纹虎','雷 · 核心 1万~3万年','虎身雷纹，行动伴随电光，爪击带麻痹；发怒时周身雷弧成罩。'],
+  ['噬魂蛛','精神 · 核心 1万~3万年','结网于古木之间，蛛丝能牵动魂力，专噬精神，被缠者魂力外泄。'],
+  ['金背蝎','金 · 核心 1万~3万年','背甲如金铁，尾钩含破甲之毒，一击可洞穿同阶魂骨。']
+];
+var ENCY_GU = [
+  ['头骨','爆率 18% · 3 万年档','主精神与暴击，魂师的头骨决定精神力的上限，也最难得。'],
+  ['躯干骨','爆率 18% · 3 万年档','主生命与防御，六块魂骨中最厚重的一块，承载魂力主干。'],
+  ['左臂骨 / 右臂骨','爆率 18% · 3 万年档','主攻击，出手一侧的臂骨直接放大魂技威力。'],
+  ['左腿骨 / 右腿骨','爆率 18% · 3 万年档','主速度，腿骨决定步法与身法的极限。']
+];
+var ENCY_CAI = [
+  ['兽皮','❖','魂兽外皮，韧而不腐，是缝制内甲与护具的底料。'],
+  ['魂兽血','◆','蕴含残余魂力的血液，可用于淬炼体魄，也是不少秘法的引子。'],
+  ['魂骨碎片','◈','魂骨崩碎后的残片，攒够份数可拼合出完整魂骨。'],
+  ['魂晶','◇','魂兽魂力凝结的晶体，是最通用的修炼资源与交易硬通货。'],
+  ['仙草','✿','天地灵秀所钟，一株便可洗筋伐髓，多生于极北与落日森林深处。']
+];
+var ENCY_QI = [
+  ['海神三叉戟','海神传承神器','黄金三叉戟，重逾万钧，挥动时引动海啸，唯海神九考者可持。'],
+  ['修罗魔剑','修罗神传承神器','血色巨剑，杀气凝而不散，斩落的魂力会被剑身吞噬。'],
+  ['罗刹神镰','罗刹神传承神器','弯镰如月，专断魂力与生机，中者伤口久不愈合。'],
+  ['天使圣剑','天使神传承神器','圣光凝成的长剑，对黑暗与邪祟有压倒性的净化之力。'],
+  ['生命古树之心','生命女神传承神器','一枚青碧心核，可活死人、续残魂，是世间最后的生機。'],
+  ['九宝琉璃盏','九宝琉璃塔终极形态','九彩流转的宝盏，可同时增益九项，亦能反哺持有者。'],
+  ['时空之沙','时空之神传承神器','握沙可缓可疾，倾沙成阵，可短暂改写一域的时间流速。'],
+  ['冰碧帝皇蝎甲','冰神传承神器','以帝皇蝎甲炼成的全身甲，寒气自生，近者血脉冻结。']
+];
+var ENCY_WEI = [
+  ['海神','一级神位 · 海洋权柄','掌四海潮汐与海洋生灵，神考分九考，历三考者方可称海神。'],
+  ['修罗神','一级神位 · 杀伐权柄','执掌杀伐与审判，杀气越重神位越强，极易反噬其主。'],
+  ['罗刹神','一级神位 · 死亡权柄','司掌死亡与恐惧，能号令亡魂，为神界诸神所忌。'],
+  ['天使神','一级神位 · 光明权柄','光明的化身，圣光所至邪祟尽消，与罗刹神世代相敌。'],
+  ['生命女神','一级神位 · 生命权柄','万物生机之源，可治愈近乎一切伤势，却无法挽回已逝之魂。'],
+  ['破坏神','一级神位 · 毁灭权柄','一念可崩山断岳，力量最盛也最难驾驭，须以意志为锁。'],
+  ['食神','二级神位 · 百味权柄','掌天下食材与百味，能以食补魂力，亦能以食杀人。'],
+  ['九彩神女','二级神位 · 九宝权柄','九宝琉璃塔的极致，九彩所照，攻防速皆可增益。'],
+  ['时空之神','二级神位 · 时空权柄','可短暂回溯与加速，代价是自身的寿命与记忆。']
+];
+function encySkills(el){
+  return SKILLS[el].filter(function(x){ return x; }).join('、');
 }
-function dexHas(name){ return !!(S && S.dex && S.dex[name]); }
-function dexCount(){
-  var n = 0, tot = 0;
-  for(var i = 0; i < POOL.length; i++){
-    POOL[i].forEach(function(pk){ tot++; if(dexHas(pk[0])) n++; });
+function encyWu(){
+  var out = [];
+  for(var ti = TIERS.length - 1; ti >= 0; ti--){
+    POOL[ti].forEach(function(pk){
+      var e2 = EL[pk[1]];
+      out.push([pk[0], e2.n + '属性 · ' + TIERS[ti].k + ' ×' + TIERS[ti].mul.toFixed(2) + ' · 主' + MAIN_CN[e2.main],
+        '被动：' + e2.p + '。真身持续 ' + TIERS[ti].tb + ' 回合。魂技：' + encySkills(pk[1]) + '、武魂真身。', ti]);
+    });
   }
-  return {n:n, tot:tot};
+  return out;
+}
+function encyList(cat){
+  if(cat === 'wu') return encyWu();
+  if(cat === 'shou') return ENCY_SHO;
+  if(cat === 'gu') return ENCY_GU;
+  if(cat === 'cai') return ENCY_CAI.map(function(x){ return [x[0], x[1], x[2]]; });
+  if(cat === 'qi') return ENCY_QI;
+  if(cat === 'wei') return ENCY_WEI;
+  return [];
+}
+function encyTotal(){
+  var n = 0;
+  ENCY_CATS.forEach(function(c){ n += encyList(c[0]).length; });
+  return n;
 }
 function renderCodex(){
-  var c = dexCount();
-  var pg = $('#dexProg'); if(pg) pg.textContent = c.n + ' / ' + c.tot;
-  var hd = $('#dexHead'); if(hd) hd.textContent = '已收集 ' + c.n + ' / ' + c.tot;
+  var hd = $('#dexHead');
+  if(hd){
+    hd.textContent = ENCY_CATS.map(function(c){ return c[1] + ' ' + encyList(c[0]).length; }).join(' · ');
+  }
+  var pg = $('#dexProg');
+  if(pg) pg.textContent = encyTotal() + ' 条';
   var tabs = $('#dexTabs');
   if(tabs){
-    var th = '<button class="cusbtn'+(codexF < 0 ? ' on' : '')+'" data-f="-1">全部</button>';
-    for(var i = TIERS.length - 1; i >= 0; i--){
-      th += '<button class="cusbtn'+(codexF === i ? ' on' : '')+'" data-f="'+i+
-        '" style="color:'+qcol(i)+'">'+TIERS[i].k+'</button>';
-    }
-    tabs.innerHTML = th;
+    tabs.innerHTML = ENCY_CATS.map(function(c){
+      return '<button class="cusbtn' + (codexF === c[0] ? ' on' : '') + '" data-c="' + c[0] + '">' + c[1] + '</button>';
+    }).join('');
     Array.prototype.forEach.call(tabs.children, function(b){
-      b.onclick = function(){ codexF = parseInt(b.getAttribute('data-f'), 10); renderCodex(); };
+      b.onclick = function(){ codexF = b.getAttribute('data-c'); renderCodex(); };
     });
   }
   var grid = $('#dexGrid');
   if(!grid) return;
-  var html = '';
-  for(var ti = TIERS.length - 1; ti >= 0; ti--){
-    if(codexF >= 0 && codexF !== ti) continue;
-    POOL[ti].forEach(function(pk){
-      var e2 = EL[pk[1]], got = dexHas(pk[0]);
-      html += '<div class="dexCard'+(got ? '' : ' lock')+'">'+
-        '<div class="dexName" style="color:'+(got ? qcol(ti) : 'var(--mut)')+'">'+pk[0]+'</div>'+
-        '<div class="dexMeta">'+
-          '<b style="color:'+e2.c+'">'+e2.n+'属性</b> · '+TIERS[ti].k+' ×'+TIERS[ti].mul.toFixed(2)+'<br>'+
-          '主'+MAIN_CN[e2.main]+' · 真身 '+TIERS[ti].tb+' 回合<br>'+
-          (got ? e2.p : '未收集')+
-        '</div></div>';
-    });
-  }
-  grid.innerHTML = html || '<div class="dexNone">该品质暂无武魂</div>';
+  var q = (dexQ || '').trim();
+  var rows = encyList(codexF).filter(function(r){
+    if(!q) return true;
+    return (r[0] + r[1] + r[2]).indexOf(q) >= 0;
+  });
+  grid.innerHTML = rows.length ? rows.map(function(r){
+    var col = (typeof r[3] === 'number') ? qcol(r[3]) : 'var(--ink)';
+    return '<div class="dexRow"><span class="dn" style="color:' + col + '">' + r[0] +
+      '</span><span class="dt">' + r[1] + '</span><div class="dd">' + r[2] + '</div></div>';
+  }).join('') : '<div class="dexNone">没有找到相关条目</div>';
 }
-
 /* ================= 等级门槛 ================= */
 /* 10 级需第 1 魂环才能到 11，20 级需第 2 魂环，以此类推 */
 function levelCap(){
@@ -2357,7 +2417,8 @@ $('#btnName').onclick = function(){
 };
 $('#btnAwaken').onclick = doAwaken;
 $('#btnReroll').onclick = function(){ if(pending) doAwaken(); };
-$('#btnDex').onclick = function(){ renderCodex(); $('#dexMask').classList.add('on'); };
+$('#btnDex').onclick = function(){ dexQ = ''; $('#dexSearch').value = ''; renderCodex(); $('#dexMask').classList.add('on'); };
+$('#dexSearch').oninput = function(){ dexQ = this.value; renderCodex(); };
 $('#dexClose').onclick = function(){ $('#dexMask').classList.remove('on'); };
 $('#dexMask').onclick = function(e){ if(e.target === this) $('#dexMask').classList.remove('on'); };
 $('#btnAwCustom').onclick = function(){ openCustom('first'); };
