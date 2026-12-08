@@ -1300,14 +1300,15 @@ function renderAwaken(){
     $('#btnAwaken').disabled = true;
     $('#btnAwaken').onclick = null;
   }else{
-    $('#awHint').textContent = pending.b ? '另一武魂自动成为副武魂' : '血脉深处的力量正在苏醒';
+    $('#awHint').textContent = pending.b ? '另一武魂自动成为副武魂'
+      : '血脉深处的力量正在苏醒 · 已觉醒 ' + Math.min(awReroll,5) + '/5';
     $('#btnAwaken').disabled = false;
     $('#btnAwaken').textContent = '确 认';
     $('#btnAwaken').onclick = confirmAwaken;
   }
 }
 function doAwaken(){
-  if(pending) bumpAwReroll();
+  bumpAwReroll();
   var a = awakenOne();
   pending = {a:a, b:null, chosen:null};
   if(Math.random() < 0.06){
@@ -2395,7 +2396,7 @@ function closeAwMask(){
 $('#rbAwCancel').onclick = closeAwMask;
 $('#rbAwMask').onclick = function(e){ if(e.target === this) closeAwMask(); };
 function rollRbAw(){
-  if(rbAw.a) bumpAwReroll();
+  bumpAwReroll();
   var a = awakenOne();
   rbAw = {a:a, b:null, chosen:null};
   if(Math.random() < 0.06){
@@ -2412,7 +2413,8 @@ function renderRbAw(){
   if(!rbAw.a){
     box.innerHTML = '<div class="card" style="text-align:center;color:var(--mut2);font-size:13px;padding:26px 14px">尚未觉醒</div>';
     $('#rbAwHint').textContent = customUnlocked()
-      ? '已解锁自定义武魂 · 点下方按钮自选' : '先觉醒武魂，满意后再决定是否重修';
+      ? '已解锁自定义武魂 · 点下方按钮自选'
+      : '先觉醒武魂，满意后再决定是否重修 · 已觉醒 ' + Math.min(awReroll,5) + '/5';
     $('#rbAwRoll').textContent = '觉 醒';
     syncCustomBtn();
     return;
@@ -2434,7 +2436,9 @@ function renderRbAw(){
   $('#rbAwRoll').textContent = '重新觉醒';
   $('#rbAwHint').textContent = rbAw.b && !rbAw.chosen
     ? '双生武魂 —— 点击选择主武魂'
-    : (rbAw.b ? '另一武魂自动成为副武魂 · 满意即可重修' : '满意即可重修，不满意继续觉醒');
+    : (rbAw.b ? '另一武魂自动成为副武魂 · 满意即可重修'
+      : (customUnlocked() ? '已解锁自定义武魂 · 点下方按钮自选'
+        : '满意即可重修，不满意继续觉醒 · 已觉醒 ' + Math.min(awReroll,5) + '/5'));
   $('#rbAwOk').disabled = !!(rbAw.b && !rbAw.chosen);
   if(customUnlocked() && !rbAw.b) $('#rbAwHint').textContent = '已解锁自定义武魂 · 或继续觉醒';
   syncCustomBtn();
