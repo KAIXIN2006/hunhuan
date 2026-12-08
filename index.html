@@ -1078,12 +1078,7 @@ function load(){
     var raw = localStorage.getItem(KEY);
     if(raw){
       var d = JSON.parse(raw);
-      if(d && d.soul){
-        if(!d.dex) d.dex = {};
-        if(d.soul && d.soul.name) d.dex[d.soul.name] = 1;
-        if(d.second && d.second.name) d.dex[d.second.name] = 1;
-        return d;
-      }
+      if(d && d.soul) return d;
     }
   }catch(e){}
   return null;
@@ -1397,7 +1392,6 @@ function finishRebirth(main, second, nm){
   S.soul = main; S.soul.level = 10;
   S.second = second || null;
   if(S.second) S.second.level = 10;
-  dexAdd(main); dexAdd(second);
   S.rings = []; S.rings2 = []; S.pending = []; S.exp = 0;
   S.bones = {}; S.bag = {}; S.coins = 0; S.progress = 0;
   rbFlow = false; roll = null; pending = null;
@@ -1419,7 +1413,6 @@ function confirmAwaken(){
     main = pending.a;
   }
   roll = {main:main, second:second};
-  dexAdd(main); dexAdd(second);
   resetAwReroll();
   var desc = '先天满魂力 —— 生来便是十级魂师，起跑线上无人可及。';
   if(second) desc += '<br>双生武魂：'+main.name+' 为主，'+second.name+' 为辅。';
@@ -1435,8 +1428,6 @@ function enterWorld(){
   };
   S.soul.level = 10;
   if(S.second) S.second.level = 10;
-  S.dex = {};
-  dexAdd(S.soul); dexAdd(S.second);
   save();
   show('v-game');
   curPage = 'character';
