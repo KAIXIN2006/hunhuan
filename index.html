@@ -282,6 +282,15 @@ h2{font-size:16px;letter-spacing:.14em;font-weight:700;color:var(--ink)}
 .empty{font-size:12px;color:var(--mut2);text-align:center;padding:18px 0;letter-spacing:.1em}
 
 /* 弹层 */
+.cuslabel{font-size:11px;letter-spacing:.1em;color:var(--soft);margin:12px 0 6px}
+.cusname{width:100%;height:36px;padding:0 10px;border:1px solid rgba(var(--inkrgb),.32);border-radius:2px;
+  background:rgba(var(--paperrgb),.6);color:var(--ink);font-family:inherit;font-size:14px;outline:none}
+.cusname:focus{border-color:var(--acc)}
+.cusgrid{display:flex;flex-wrap:wrap;gap:6px}
+.cusbtn{min-width:54px;height:30px;padding:0 8px;border:1px solid rgba(var(--inkrgb),.28);border-radius:2px;
+  background:rgba(var(--paperrgb),.5);color:var(--ink);font-family:inherit;font-size:12px;letter-spacing:.04em;cursor:pointer}
+.cusbtn.on{border:2px solid var(--acc);font-weight:700}
+.cusbtn small{font-size:10px;opacity:.75;margin-left:3px}
 .mask{position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;
   padding:18px;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .mask.on{display:flex}
@@ -450,6 +459,7 @@ h2{font-size:16px;letter-spacing:.14em;font-weight:700;color:var(--ink)}
       <div style="display:flex;flex-direction:column;gap:8px">
         <button class="btn sealbtn" id="btnAwaken">觉 醒</button>
         <button class="btn ghost" id="btnReroll" style="display:none;font-size:13px;padding:11px">重 新 觉 醒</button>
+        <button class="btn ghost" id="btnAwCustom" style="display:none;font-size:13px;padding:11px">自 定 义 武 魂</button>
       </div>
     </div>
   </section>
@@ -597,6 +607,7 @@ h2{font-size:16px;letter-spacing:.14em;font-weight:700;color:var(--ink)}
           <div class="racts rbawacts">
             <button class="btn ghost" id="rbAwCancel">取 消</button>
             <button class="btn ghost" id="rbAwRoll">觉 醒</button>
+            <button class="btn ghost" id="rbAwCustom" style="display:none">自 定 义</button>
             <button class="btn sealbtn" id="rbAwOk" disabled>重修</button>
           </div>
         </div>
@@ -712,6 +723,23 @@ h2{font-size:16px;letter-spacing:.14em;font-weight:700;color:var(--ink)}
         <button class="btn ghost" id="btnLater">稍 后</button>
       </div>
       <div class="rmsg" id="rMsg"></div>
+    </div>
+  </div>
+
+  <div class="mask glob" id="cusMask">
+    <div class="rcard">
+      <div class="rtitle">自 定 义 武 魂</div>
+      <div class="rbgen">血脉由你命名 · 属性与品质自选</div>
+      <div class="cuslabel">武 魂 名 称</div>
+      <input class="cusname" id="cusName" maxlength="8" placeholder="例：混沌古龙" autocomplete="off">
+      <div class="cuslabel">属 性</div>
+      <div class="cusgrid" id="cusEls"></div>
+      <div class="cuslabel">品 质</div>
+      <div class="cusgrid" id="cusTiers"></div>
+      <div class="racts">
+        <button class="btn ghost" id="cusNo">取 消</button>
+        <button class="btn sealbtn" id="cusYes">凝 聚</button>
+      </div>
     </div>
   </div>
 
@@ -1139,6 +1167,65 @@ function awakenOne(){
   return {name:pk[0], el:pk[1], tierIdx:ti, level:1};
 }
 
+/* ---- 连点觉醒解锁自定义武魂 ---- */
+var AWR_KEY = 'hh_awreroll';
+var awReroll = 0;
+try{ awReroll = parseInt(localStorage.getItem(AWR_KEY) || '0', 10) || 0; }catch(e){ awReroll = 0; }
+function customUnlocked(){ return awReroll >= 5; }
+function bumpAwReroll(){
+  awReroll++;
+  try{ localStorage.setItem(AWR_KEY, String(awReroll)); }catch(e){}
+  syncCustomBtn();
+}
+function resetAwReroll(){
+  awReroll = 0;
+  try{ localStorage.setItem(AWR_KEY, '0'); }catch(e){}
+  syncCustomBtn();
+}
+function syncCustomBtn(){
+  var on = customUnlocked();
+  var b1 = $('#btnAwCustom'), b2 = $('#rbAwCustom');
+  if(b1) b1.style.display = (on && pending) ? 'block' : 'none';
+  if(b2) b2.style.display = on ? 'block' : 'none';
+}
+var cusMode = null, cusEl = 'jin', cusTier = 8;
+function renderCus(){
+  $('#cusEls').innerHTML = Object.keys(EL).map(function(k){
+    return '<button class="cusbtn'+(k === cusEl ? ' on' : '')+'" data-k="'+k+'" style="color:'+EL[k].c+'">'+EL[k].n+'</button>';
+  }).join('');
+  $('#cusTiers').innerHTML = TIERS.map(function(t, i){
+    return '<button class="cusbtn'+(i === cusTier ? ' on' : '')+'" data-t="'+i+'">'+t.k+'<small>×'+t.mul.toFixed(2)+'</small></button>';
+  }).join('');
+  Array.prototype.forEach.call($('#cusEls').children, function(b){
+    b.onclick = function(){ cusEl = b.getAttribute('data-k'); renderCus(); };
+  });
+  Array.prototype.forEach.call($('#cusTiers').children, function(b){
+    b.onclick = function(){ cusTier = parseInt(b.getAttribute('data-t'), 10); renderCus(); };
+  });
+}
+function openCustom(mode){
+  if(!customUnlocked()) return;
+  cusMode = mode;
+  $('#cusName').value = '';
+  renderCus();
+  $('#cusMask').classList.add('on');
+}
+function closeCustom(){ $('#cusMask').classList.remove('on'); }
+function applyCustom(){
+  var nm = ($('#cusName').value || '').trim().slice(0, 8) || '无名武魂';
+  var soul = {name:nm, el:cusEl, tierIdx:cusTier, level:1};
+  var mode = cusMode;
+  closeCustom();
+  if(mode === 'rb'){
+    rbAw = {a:soul, b:null, chosen:null};
+    renderRbAw();
+  }else{
+    pending = {a:soul, b:null, chosen:null};
+    renderAwaken();
+  }
+  syncCustomBtn();
+}
+
 /* ================= 基础工具 ================= */
 var $ = function(s){ return document.querySelector(s); };
 function show(id){
@@ -1189,6 +1276,7 @@ function renderAwaken(){
     $('#btnAwaken').disabled = false;
     $('#btnAwaken').onclick = doAwaken;
     $('#btnReroll').style.display = 'none';
+    syncCustomBtn();
     return;
   }
   var list = [['a', pending.a]];
@@ -1205,6 +1293,7 @@ function renderAwaken(){
     wrap.appendChild(d);
   });
   $('#btnReroll').style.display = 'block';
+  syncCustomBtn();
   if(pending.b && !pending.chosen){
     $('#awHint').textContent = '双生武魂 —— 点击选择主武魂';
     $('#btnAwaken').textContent = '请 选 择 主 武 魂';
@@ -1218,6 +1307,7 @@ function renderAwaken(){
   }
 }
 function doAwaken(){
+  if(pending) bumpAwReroll();
   var a = awakenOne();
   pending = {a:a, b:null, chosen:null};
   if(Math.random() < 0.06){
@@ -1237,6 +1327,7 @@ function finishRebirth(main, second, nm){
   S.rings = []; S.rings2 = []; S.pending = []; S.exp = 0;
   S.bones = {}; S.bag = {}; S.coins = 0; S.progress = 0;
   rbFlow = false; roll = null; pending = null;
+  resetAwReroll();
   save();
   switchPage('rebirth');
   renderAll();
@@ -1254,6 +1345,7 @@ function confirmAwaken(){
     main = pending.a;
   }
   roll = {main:main, second:second};
+  resetAwReroll();
   var desc = '先天满魂力 —— 生来便是十级魂师，起跑线上无人可及。';
   if(second) desc += '<br>双生武魂：'+main.name+' 为主，'+second.name+' 为辅。';
   $('#innateDesc').innerHTML = desc;
@@ -2158,6 +2250,11 @@ $('#btnName').onclick = function(){
 };
 $('#btnAwaken').onclick = doAwaken;
 $('#btnReroll').onclick = function(){ if(pending) doAwaken(); };
+$('#btnAwCustom').onclick = function(){ openCustom('first'); };
+$('#rbAwCustom').onclick = function(){ openCustom('rb'); };
+$('#cusNo').onclick = closeCustom;
+$('#cusYes').onclick = applyCustom;
+$('#cusMask').onclick = function(e){ if(e.target === this) closeCustom(); };
 $('#btnEnter').onclick = enterWorld;
 
 $('#nav').onclick = function(e){
@@ -2298,6 +2395,7 @@ function closeAwMask(){
 $('#rbAwCancel').onclick = closeAwMask;
 $('#rbAwMask').onclick = function(e){ if(e.target === this) closeAwMask(); };
 function rollRbAw(){
+  if(rbAw.a) bumpAwReroll();
   var a = awakenOne();
   rbAw = {a:a, b:null, chosen:null};
   if(Math.random() < 0.06){
@@ -2313,8 +2411,10 @@ function renderRbAw(){
   $('#rbAwOk').disabled = true;
   if(!rbAw.a){
     box.innerHTML = '<div class="card" style="text-align:center;color:var(--mut2);font-size:13px;padding:26px 14px">尚未觉醒</div>';
-    $('#rbAwHint').textContent = '先觉醒武魂，满意后再决定是否重修';
+    $('#rbAwHint').textContent = customUnlocked()
+      ? '已解锁自定义武魂 · 点下方按钮自选' : '先觉醒武魂，满意后再决定是否重修';
     $('#rbAwRoll').textContent = '觉 醒';
+    syncCustomBtn();
     return;
   }
   var list = [['a', rbAw.a]];
@@ -2336,6 +2436,8 @@ function renderRbAw(){
     ? '双生武魂 —— 点击选择主武魂'
     : (rbAw.b ? '另一武魂自动成为副武魂 · 满意即可重修' : '满意即可重修，不满意继续觉醒');
   $('#rbAwOk').disabled = !!(rbAw.b && !rbAw.chosen);
+  if(customUnlocked() && !rbAw.b) $('#rbAwHint').textContent = '已解锁自定义武魂 · 或继续觉醒';
+  syncCustomBtn();
 }
 $('#rbAwOk').onclick = function(){
   var main, second = null;
