@@ -291,6 +291,9 @@ h2{font-size:16px;letter-spacing:.14em;font-weight:700;color:var(--ink)}
   background:rgba(var(--paperrgb),.5);color:var(--ink);font-family:inherit;font-size:12px;letter-spacing:.04em;cursor:pointer}
 .cusbtn.on{border:2px solid var(--acc);font-weight:700}
 .cusbtn small{font-size:10px;opacity:.75;margin-left:3px}
+.cuslist{max-height:42vh;overflow-y:auto;margin-top:8px;padding-right:2px}
+.custier{font-size:10px;letter-spacing:.12em;color:var(--mut);margin:10px 0 5px}
+.cuspick{font-size:12px;color:var(--acc);margin-top:8px;letter-spacing:.04em}
 .mask{position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;
   padding:18px;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .mask.on{display:flex}
@@ -459,7 +462,7 @@ h2{font-size:16px;letter-spacing:.14em;font-weight:700;color:var(--ink)}
       <div style="display:flex;flex-direction:column;gap:8px">
         <button class="btn sealbtn" id="btnAwaken">觉 醒</button>
         <button class="btn ghost" id="btnReroll" style="display:none;font-size:13px;padding:11px">重 新 觉 醒</button>
-        <button class="btn ghost" id="btnAwCustom" style="display:none;font-size:13px;padding:11px">自 定 义 武 魂</button>
+        <button class="btn ghost" id="btnAwCustom" style="display:none;font-size:13px;padding:11px">武 魂 库 自 选</button>
       </div>
     </div>
   </section>
@@ -607,7 +610,7 @@ h2{font-size:16px;letter-spacing:.14em;font-weight:700;color:var(--ink)}
           <div class="racts rbawacts">
             <button class="btn ghost" id="rbAwCancel">取 消</button>
             <button class="btn ghost" id="rbAwRoll">觉 醒</button>
-            <button class="btn ghost" id="rbAwCustom" style="display:none">自 定 义</button>
+            <button class="btn ghost" id="rbAwCustom" style="display:none">自 选</button>
             <button class="btn sealbtn" id="rbAwOk" disabled>重修</button>
           </div>
         </div>
@@ -729,13 +732,9 @@ h2{font-size:16px;letter-spacing:.14em;font-weight:700;color:var(--ink)}
   <div class="mask glob" id="cusMask">
     <div class="rcard">
       <div class="rtitle">自 定 义 武 魂</div>
-      <div class="rbgen">血脉由你命名 · 属性与品质自选</div>
-      <div class="cuslabel">武 魂 名 称</div>
-      <input class="cusname" id="cusName" maxlength="8" placeholder="例：混沌古龙" autocomplete="off">
-      <div class="cuslabel">属 性</div>
-      <div class="cusgrid" id="cusEls"></div>
-      <div class="cuslabel">品 质</div>
-      <div class="cusgrid" id="cusTiers"></div>
+      <div class="rbgen">从武魂库中挑选 · 选定即为本世武魂</div>
+      <div class="cuspick" id="cusPick">—</div>
+      <div class="cuslist" id="cusList"></div>
       <div class="racts">
         <button class="btn ghost" id="cusNo">取 消</button>
         <button class="btn sealbtn" id="cusYes">凝 聚</button>
@@ -1188,32 +1187,39 @@ function syncCustomBtn(){
   if(b1) b1.style.display = (on && pending) ? 'block' : 'none';
   if(b2) b2.style.display = on ? 'block' : 'none';
 }
-var cusMode = null, cusEl = 'jin', cusTier = 8;
+var cusMode = null, cusTi = 8, cusIdx = 0;
 function renderCus(){
-  $('#cusEls').innerHTML = Object.keys(EL).map(function(k){
-    return '<button class="cusbtn'+(k === cusEl ? ' on' : '')+'" data-k="'+k+'" style="color:'+EL[k].c+'">'+EL[k].n+'</button>';
-  }).join('');
-  $('#cusTiers').innerHTML = TIERS.map(function(t, i){
-    return '<button class="cusbtn'+(i === cusTier ? ' on' : '')+'" data-t="'+i+'">'+t.k+'<small>×'+t.mul.toFixed(2)+'</small></button>';
-  }).join('');
-  Array.prototype.forEach.call($('#cusEls').children, function(b){
-    b.onclick = function(){ cusEl = b.getAttribute('data-k'); renderCus(); };
+  var html = '';
+  for(var ti = TIERS.length - 1; ti >= 0; ti--){
+    html += '<div class="custier">'+TIERS[ti].k+' ×'+TIERS[ti].mul.toFixed(2)+'</div><div class="cusgrid">';
+    POOL[ti].forEach(function(pk, i){
+      var on = (ti === cusTi && i === cusIdx);
+      html += '<button class="cusbtn'+(on ? ' on' : '')+'" data-ti="'+ti+'" data-i="'+i+
+        '" style="color:'+EL[pk[1]].c+'">'+pk[0]+'</button>';
+    });
+    html += '</div>';
+  }
+  $('#cusList').innerHTML = html;
+  Array.prototype.forEach.call($('#cusList').querySelectorAll('.cusbtn'), function(b){
+    b.onclick = function(){
+      cusTi = parseInt(b.getAttribute('data-ti'), 10);
+      cusIdx = parseInt(b.getAttribute('data-i'), 10);
+      renderCus();
+    };
   });
-  Array.prototype.forEach.call($('#cusTiers').children, function(b){
-    b.onclick = function(){ cusTier = parseInt(b.getAttribute('data-t'), 10); renderCus(); };
-  });
+  var pk = POOL[cusTi][cusIdx];
+  $('#cusPick').textContent = '已选：'+pk[0]+' · '+EL[pk[1]].n+'属性 · '+TIERS[cusTi].k+' ×'+TIERS[cusTi].mul.toFixed(2);
 }
 function openCustom(mode){
   if(!customUnlocked()) return;
   cusMode = mode;
-  $('#cusName').value = '';
   renderCus();
   $('#cusMask').classList.add('on');
 }
 function closeCustom(){ $('#cusMask').classList.remove('on'); }
 function applyCustom(){
-  var nm = ($('#cusName').value || '').trim().slice(0, 8) || '无名武魂';
-  var soul = {name:nm, el:cusEl, tierIdx:cusTier, level:1};
+  var pk = POOL[cusTi][cusIdx];
+  var soul = {name:pk[0], el:pk[1], tierIdx:cusTi, level:1};
   var mode = cusMode;
   closeCustom();
   if(mode === 'rb'){
