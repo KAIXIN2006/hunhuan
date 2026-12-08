@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>魂环纪元</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&display=swap">
+<style>
+:root{
+  --cardbg:rgba(20,28,46,.985);
+  --appbg:#0c1120;--paperrgb:24,32,52;--inkrgb:220,232,255;--ink:#dce8ff;
+  --soft:#c3d2ee;--mut:#93a4c4;--mut2:#7b8aa6;--acc:#6fa8ff;--accdark:#2f5fa8;
+  --accrgb:111,168,255;--gold:#8fd0d8;--cool:#8fd0d8;--coolrgb:143,208,216;
+  --shadowrgb:0,0,0;--vigrgb:0,0,0;--btnbg:#6fa8ff;--btntxt:#0c1120;
+  --inset:rgba(255,255,255,.07);
+}
+[data-theme="paper"]{
+  --cardbg:rgba(253,248,238,.985);
+  --appbg:#f0e7d5;--paperrgb:255,252,244;--inkrgb:35,29,23;--ink:#231d17;
+  --soft:#5c5346;--mut:#8c8070;--mut2:#a1977f;--acc:#b23a2e;--accdark:#8f2a20;
+  --accrgb:178,58,46;--gold:#a8802f;--cool:#2f5f7a;--coolrgb:47,95,122;
+  --shadowrgb:60,45,25;--vigrgb:120,95,60;--btnbg:#231d17;--btntxt:#f6efdd;
+  --inset:rgba(255,255,255,.55);
+}
+[data-theme="night"]{
+  --cardbg:rgba(30,26,22,.985);
+  --appbg:#12100d;--paperrgb:34,29,24;--inkrgb:232,223,206;--ink:#e8dfce;
+  --soft:#cfc4ae;--mut:#a2957e;--mut2:#8a7d69;--acc:#c9a227;--accdark:#7d6516;
+  --accrgb:201,162,39;--gold:#d8b44a;--cool:#5f9ec4;--coolrgb:95,158,196;
+  --shadowrgb:0,0,0;--vigrgb:0,0,0;--btnbg:#c9a227;--btntxt:#14110e;
+  --inset:rgba(255,255,255,.07);
+}
+[data-theme="celadon"]{
+  --cardbg:rgba(247,252,250,.985);
+  --appbg:#e4ece8;--paperrgb:249,253,251;--inkrgb:26,40,38;--ink:#1f3330;
+  --soft:#41544f;--mut:#5c7069;--mut2:#7d8f88;--acc:#2f6f63;--accdark:#1e4a41;
+  --accrgb:47,111,99;--gold:#8a6a1c;--cool:#3a6079;--coolrgb:58,96,121;
+  --shadowrgb:30,60,50;--vigrgb:60,110,95;--btnbg:#1f3330;--btntxt:#eff6f2;
+  --inset:rgba(255,255,255,.55);
+}
+[data-theme="crimson"]{
+  --cardbg:rgba(32,18,20,.985);
+  --appbg:#160a0b;--paperrgb:38,21,23;--inkrgb:240,226,220;--ink:#f0e2dc;
+  --soft:#d8c2bb;--mut:#b09088;--mut2:#96786f;--acc:#d4453a;--accdark:#93251d;
+  --accrgb:212,69,58;--gold:#c9a227;--cool:#8a5f7a;--coolrgb:138,95,122;
+  --shadowrgb:0,0,0;--vigrgb:0,0,0;--btnbg:#d4453a;--btntxt:#1a0c0d;
+  --inset:rgba(255,255,255,.07);
+}
+[data-theme="star"]{
+  --cardbg:rgba(20,28,46,.985);
+  --appbg:#0c1120;--paperrgb:24,32,52;--inkrgb:220,232,255;--ink:#dce8ff;
+  --soft:#c3d2ee;--mut:#93a4c4;--mut2:#7b8aa6;--acc:#6fa8ff;--accdark:#2f5fa8;
+  --accrgb:111,168,255;--gold:#8fd0d8;--cool:#8fd0d8;--coolrgb:143,208,216;
+  --shadowrgb:0,0,0;--vigrgb:0,0,0;--btnbg:#6fa8ff;--btntxt:#0c1120;
+  --inset:rgba(255,255,255,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"Noto Serif SC","Songti SC",serif;background:#0e0b07;color:var(--ink);overflow:hidden}
+#app{position:relative;width:100%;max-width:460px;margin:0 auto;height:100%;
+  background:var(--appbg);
+  overflow:hidden}
+#app::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(120% 100% at 50% 50%,transparent 52%,rgba(var(--vigrgb),.2))}
+#app::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,rgba(var(--paperrgb),.14),transparent 34%)}
+.view{position:absolute;inset:0;display:none;flex-direction:column;padding:18px;overflow-y:auto;z-index:1}
+.view.active{display:flex}
+.gold{color:var(--gold)}
+h1{font-size:26px;letter-spacing:.24em;font-weight:900;color:var(--ink)}
+h2{font-size:16px;letter-spacing:.14em;font-weight:700;color:var(--ink)}
+.center-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.logo{text-align:center}
+.logo h1{position:relative;display:inline-block}
+.logo h1::after{content:"";position:absolute;left:56%;right:-16px;bottom:-9px;height:1px;
+  background:linear-gradient(90deg,var(--acc),transparent)}
+.logo .sub{font-size:10px;letter-spacing:.34em;color:var(--mut2);margin-top:16px}
+.seal{display:inline-block;margin-top:14px;padding:3px 8px;font-size:10px;letter-spacing:.22em;
+  color:var(--acc);border:1px solid var(--acc);border-radius:2px;transform:rotate(-2deg)}
+.card{width:100%;border:1px solid rgba(var(--inkrgb),.2);border-radius:2px;background:rgba(var(--paperrgb),.66);
+  box-shadow:0 1px 0 var(--inset) inset,0 8px 22px rgba(var(--shadowrgb),.09);padding:16px;position:relative}
+.card::before{content:"";position:absolute;left:0;top:0;width:13px;height:13px;
+  border-left:2px solid rgba(var(--accrgb),.5);border-top:2px solid rgba(var(--accrgb),.5)}
+.card::after{content:"";position:absolute;right:0;bottom:0;width:13px;height:13px;
+  border-right:2px solid rgba(var(--accrgb),.5);border-bottom:2px solid rgba(var(--accrgb),.5)}
+.card.pick{cursor:pointer}
+.card.sel{border-color:var(--acc);border-width:2px;background:rgba(var(--accrgb),.8)}
+.card.sel::after{content:"主";position:absolute;top:8px;right:8px;font-size:10px;
+  color:var(--acc);border:1px solid var(--acc);padding:1px 5px;border-radius:2px}
+.soul-name{font-size:24px;font-weight:900;letter-spacing:.05em;line-height:1.25}
+.soul-meta{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.tag{font-size:11px;padding:3px 9px;border:1px solid currentColor;border-radius:2px;letter-spacing:.04em}
+.btn{width:100%;padding:14px;border-radius:2px;border:1px solid var(--btnbg);font-family:inherit;
+  font-size:15px;font-weight:700;letter-spacing:.3em;color:var(--btntxt);background:var(--btnbg);cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.sealbtn{background:var(--acc);border-color:var(--accdark)}
+.btn.ghost{background:transparent;border:1px solid rgba(var(--inkrgb),.32);color:var(--soft);letter-spacing:.2em}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sm{padding:9px;font-size:12px;letter-spacing:.12em}
+
+.nameline{width:100%;border:none;border-bottom:1px solid rgba(var(--inkrgb),.35);background:transparent;
+  font-family:inherit;font-size:24px;font-weight:700;text-align:center;letter-spacing:.2em;
+  color:var(--ink);padding:10px 0;outline:none}
+.nameline::placeholder{color:var(--mut2);font-weight:400;letter-spacing:.1em;font-size:16px}
+.hint{font-size:11px;color:var(--mut2);letter-spacing:.16em;margin-top:12px}
+.innate-num{font-size:84px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.innate-num small{font-size:20px;font-weight:700;color:var(--mut);margin-left:4px}
+.innate-desc{font-size:13px;color:var(--soft);letter-spacing:.08em;line-height:2;text-align:center;max-width:280px}
+.innate-badge{display:inline-block;margin-top:6px;padding:3px 10px;font-size:11px;letter-spacing:.2em;
+  color:var(--acc);border:1px solid var(--acc);border-radius:2px}
+
+/* ===== 游戏主壳 ===== */
+#v-game{padding:0;overflow:hidden}
+.gtop{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;
+  border-bottom:1px solid rgba(var(--inkrgb),.12);flex:none}
+.gtop .nm{font-size:15px;font-weight:900;letter-spacing:.1em}
+.gtop .lv{font-size:10px;color:var(--mut);letter-spacing:.12em;margin-top:3px}
+.gtop .coin{font-size:12px;color:var(--gold);letter-spacing:.04em;text-align:right}
+.gtop .coin b{font-variant-numeric:tabular-nums}
+.pages{flex:1;overflow-y:auto;padding:14px 16px 16px}
+.page{display:none}
+.page.active{display:block}
+.nav{flex:none;display:flex;border-top:1px solid rgba(var(--inkrgb),.16);background:rgba(var(--paperrgb),.78);
+  box-shadow:0 -8px 18px rgba(var(--shadowrgb),.07)}
+.nav button{flex:1;padding:9px 0 8px;border:none;background:transparent;font-family:inherit;
+  font-size:9px;letter-spacing:.1em;color:var(--mut2);cursor:pointer;display:flex;flex-direction:column;
+  align-items:center;gap:2px;position:relative}
+.nav button i{font-style:normal;font-size:15px;line-height:1.1}
+.nav button.on{color:var(--acc);font-weight:700}
+.nav button.on::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:20px;height:2px;background:var(--acc)}
+.nav button.on i{transform:translateY(-1px)}
+
+/* 角色页 */
+.hero{display:flex;align-items:center;gap:14px}
+.avatar{width:56px;height:56px;flex:none;display:grid;place-items:center;font-size:23px;font-weight:900;
+  color:var(--acc);border:2px solid var(--acc);border-radius:3px;transform:rotate(-1.5deg);
+  background:rgba(var(--paperrgb),.6);box-shadow:2px 2px 0 rgba(var(--accrgb),.14)}
+.hname{font-size:18px;font-weight:900;letter-spacing:.05em;line-height:1.2}
+.hdou{font-size:11px;color:var(--acc);margin-left:5px;letter-spacing:.1em;font-weight:700}
+.hlv{display:flex;align-items:center;gap:6px;margin-top:6px}
+.lvchip{font-size:10px;padding:1px 5px;background:var(--acc);color:var(--cream);letter-spacing:.08em;font-weight:700}
+.hmain{font-size:11px;color:var(--mut);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.infogrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:13px}
+.ig{border:1px solid rgba(var(--inkrgb),.14);background:rgba(var(--paperrgb),.5);padding:6px 8px}
+.ig .ik{font-size:9px;letter-spacing:.14em;color:var(--mut2)}
+.ig .iv{font-size:13px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums;
+  letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subsoul{margin-top:10px;font-size:11px;color:var(--mut);letter-spacing:.05em;
+  border-left:2px solid rgba(var(--accrgb),.4);padding-left:8px}
+.power{margin-top:12px;text-align:center;padding:2px 0 14px;border-bottom:1px solid rgba(var(--inkrgb),.14);position:relative}
+.power-label{font-size:10px;letter-spacing:.5em;color:var(--mut2);margin-left:.5em}
+.power-num{font-size:38px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums;margin-top:2px}
+.power::after{content:"";position:absolute;left:50%;bottom:6px;transform:translateX(-50%);
+  width:44px;height:2px;background:var(--acc)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.stat{display:flex;justify-content:space-between;align-items:baseline;padding:8px 1px;
+  border-bottom:1px dotted rgba(var(--inkrgb),.16);font-size:13px}
+.stat b{font-variant-numeric:tabular-nums;font-weight:700;font-size:13px}
+.stat .k{color:var(--soft);font-size:11px;letter-spacing:.04em}
+
+.sec{margin-top:16px}
+.sec-title{font-size:10px;letter-spacing:.3em;color:var(--mut);padding-bottom:6px;
+  border-bottom:1px solid rgba(var(--inkrgb),.12);display:flex;justify-content:space-between;
+  align-items:center;gap:8px}
+.sec-title>span:first-child{display:flex;align-items:center;gap:7px}
+.sec-title>span:first-child::before{content:"";width:3px;height:9px;background:var(--acc);flex:none}
+.sec-title>span:last-child{font-size:9px;letter-spacing:.12em;color:var(--mut2)}
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:12px}
+.ring{position:relative;width:78px;height:78px;margin:0 auto;border-radius:50%;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;gap:0;
+  font-size:10px;border:1px dashed rgba(var(--inkrgb),.2);color:var(--mut2);letter-spacing:.02em;
+  font-variant-numeric:tabular-nums}
+.ring .rr{display:none}
+.ring.on{border:none}
+.ring.on .rg{position:absolute;inset:-8%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,transparent 52%,var(--rc) 62%,transparent 78%);opacity:.5}
+.ring.on .rr{display:block;position:absolute;inset:-9%;animation:rspin 20s linear infinite}
+.ring.on .rr svg{width:100%;height:100%;display:block}
+.ring.on .yr{position:relative;z-index:3;font-weight:800;font-size:9px;line-height:1.2}
+.ring.on .el{position:relative;z-index:3;font-size:8px;opacity:.85;line-height:1.15}
+@keyframes rspin{to{transform:rotate(360deg)}}
+.ring.lock{opacity:.45}
+.ring .yr{font-size:10px;font-weight:700}
+.ring .el{font-size:9px;opacity:.9}
+.mask.glob{z-index:20;background:rgba(0,0,0,.62)}
+.askbody{margin:12px 0 4px;font-size:12px;line-height:1.9;color:var(--soft);letter-spacing:.04em}
+.mask.rbaw{z-index:12;background:rgba(0,0,0,.72)}
+.rbawhint{margin:2px 0 0;font-size:11px;letter-spacing:.06em;color:var(--soft)}
+.rbawcards{margin-top:10px;display:flex;flex-direction:column;gap:8px;max-height:44vh;overflow-y:auto}
+.rbawcards .card{padding:12px}
+.rbawacts .btn{padding:10px 6px;font-size:12px;letter-spacing:.06em}
+.rbgen{margin:8px 0 10px;font-size:15px;font-weight:900;letter-spacing:.08em;color:var(--gold)}
+.rbdone{margin-top:10px;font-size:11px;line-height:1.9;letter-spacing:.06em;text-align:center;color:var(--acc)}
+.rbdone.bad{color:#b0432a}
+.rbline{display:flex;align-items:center;gap:8px;margin-top:10px}
+.rbk{font-size:10px;letter-spacing:.14em;color:var(--mut2);flex:none}
+.rbin{flex:1;height:34px;padding:0 10px;font-family:inherit;font-size:13px;letter-spacing:.06em;
+  color:var(--ink);background:rgba(var(--paperrgb),.6);border:1px solid rgba(var(--inkrgb),.2);outline:none}
+.rbin::placeholder{color:var(--mut2);font-size:11px;letter-spacing:.06em}
+.rbsel{display:flex;gap:8px;margin-top:10px}
+.rbbtn{flex:1;height:36px;border:1px solid rgba(var(--inkrgb),.2);background:rgba(var(--paperrgb),.5);
+  color:var(--soft);font-family:inherit;font-size:12px;letter-spacing:.1em;cursor:pointer}
+.rbbtn.on{border:2px solid var(--acc);color:var(--ink);font-weight:700}
+.bestgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.bestcell{display:flex;justify-content:space-between;align-items:baseline;gap:4px;
+  padding:5px 7px;border:1px solid rgba(var(--inkrgb),.14);background:rgba(var(--paperrgb),.45);
+  font-size:10px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.bestcell .bi{color:var(--mut2);white-space:nowrap}
+.bestcell .by{font-weight:700;color:var(--soft)}
+.bestcell.off{opacity:.42}
+.bones{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.hintline{font-size:10px;color:var(--mut2);letter-spacing:.08em;margin-top:8px;line-height:1.7}
+.gateline{margin-top:10px;padding-top:9px;border-top:1px dashed rgba(var(--inkrgb),.16);
+  font-size:10px;line-height:1.7;letter-spacing:.04em;color:var(--mut);text-align:center}
+.gateline b{color:var(--acc)}
+.gateline.full{color:var(--acc)}
+.theme-grid{display:flex;gap:7px;margin-top:10px}
+.th-item{flex:1;border:1px solid rgba(var(--inkrgb),.18);background:rgba(var(--paperrgb),.5);
+  padding:7px 3px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;
+  cursor:pointer;position:relative}
+.th-item.on{border:2px solid var(--acc)}
+.th-item.on::after{content:"";position:absolute;right:4px;top:4px;width:5px;height:5px;
+  background:var(--acc);border-radius:50%}
+.th-dot{width:24px;height:24px;flex:none;border-radius:2px;border:1px solid rgba(var(--inkrgb),.28);
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900}
+.th-nm{font-size:10px;letter-spacing:.06em;color:var(--soft);white-space:nowrap}
+.bone{height:42px;border:1px dashed rgba(var(--inkrgb),.18);border-radius:2px;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-size:9px;color:var(--mut2);text-align:center;line-height:1.2}
+.bone.on{border-style:solid;border-width:1.5px;background:rgba(var(--paperrgb),.55)}
+.skill-list{margin-top:8px}
+.sk{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px dotted rgba(var(--inkrgb),.14);font-size:12px}
+.sk .no{width:16px;color:var(--mut2);font-size:10px;font-variant-numeric:tabular-nums}
+.sk .nm{flex:1;color:var(--ink)}
+.sk .pc{font-variant-numeric:tabular-nums;color:var(--gold);font-size:11px}
+.sk.ring-skill .nm{color:var(--acc)}
+.sk .dot{width:5px;height:5px;border-radius:50%;background:var(--acc);flex:none}
+
+/* 背包 */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.slot{border:1px solid rgba(var(--inkrgb),.15);border-radius:2px;background:rgba(var(--paperrgb),.5);
+  padding:8px 4px;text-align:center;min-height:64px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:3px}
+.slot .ic{font-size:16px}
+.slot .nm{font-size:9px;color:var(--soft);line-height:1.2}
+.slot .qt{font-size:9px;color:var(--gold);font-variant-numeric:tabular-nums}
+
+/* 地图 */
+.node{border:1px solid rgba(var(--inkrgb),.16);border-left:3px solid rgba(var(--inkrgb),.25);
+  border-radius:2px;background:rgba(var(--paperrgb),.5);padding:12px;margin-top:9px;
+  display:flex;align-items:center;gap:10px;cursor:pointer}
+.node.locked{opacity:.45;cursor:default}
+.node.done{border-left-color:#3c7a63}
+.node.next{border-left-color:var(--acc);background:rgba(var(--paperrgb),.7)}
+.node .idx{font-size:11px;color:var(--mut2);width:18px;font-variant-numeric:tabular-nums}
+.node .info{flex:1;min-width:0}
+.node .nm{font-size:13px;font-weight:700}
+.node .meta{font-size:10px;color:var(--mut);margin-top:3px}
+.node .go{font-size:10px;color:var(--acc);letter-spacing:.1em}
+
+/* 等级门槛提示 */
+.culti-box{text-align:center;padding:18px 0}
+.culti-lv{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+.culti-sub{font-size:11px;color:var(--mut);letter-spacing:.2em;margin-top:4px}
+.bar{height:8px;background:rgba(var(--inkrgb),.1);border-radius:1px;margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+.bar-label{display:flex;justify-content:space-between;font-size:10px;color:var(--mut);
+  margin-top:6px;font-variant-numeric:tabular-nums}
+
+/* 待吸收 */
+.pend{display:flex;align-items:center;gap:10px;padding:10px;margin-top:8px;cursor:pointer;
+  border:1px solid rgba(var(--inkrgb),.16);border-left:3px solid var(--acc);border-radius:2px;
+  background:rgba(var(--paperrgb),.6)}
+.pend .pdot{width:28px;height:28px;border-radius:50%;border:2px solid;flex:none;display:grid;
+  place-items:center;font-size:9px;font-weight:700}
+.pend .pinfo{flex:1;min-width:0}
+.pend .pname{font-size:12px;font-weight:700}
+.pend .pmeta{font-size:10px;color:var(--mut);margin-top:2px}
+.pend .ptime{font-size:11px;font-variant-numeric:tabular-nums;color:var(--mut)}
+.pend .ptime.warn{color:var(--acc)}
+.empty{font-size:12px;color:var(--mut2);text-align:center;padding:18px 0;letter-spacing:.1em}
+
+/* 弹层 */
+.mask{position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;
+  padding:18px;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.mask.on{display:flex}
+.rcard{width:100%;max-width:330px;border:1px solid rgba(var(--inkrgb),.42);border-radius:2px;
+  background:var(--cardbg);padding:20px 18px;text-align:center;
+  animation:dropin .35s cubic-bezier(.2,1.2,.4,1);
+  box-shadow:0 18px 48px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.06);
+  max-height:94%;overflow-y:auto;position:relative}
+@keyframes dropin{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.rtitle{font-size:10px;letter-spacing:.4em;color:var(--mut)}
+.orb{width:78px;height:78px;margin:12px auto 8px;border-radius:50%;position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid}
+.orbring{position:absolute;inset:-13px;pointer-events:none}
+.orbring svg{width:100%;height:100%;display:block;animation:rspin 16s linear infinite}
+.orb .y{font-size:11px;font-weight:700}
+.orb .n{font-size:9px;opacity:.8;margin-top:2px}
+.rname{font-size:16px;font-weight:900;letter-spacing:.04em}
+.rqual{font-size:10px;letter-spacing:.2em;margin-top:3px}
+.tabs{display:flex;gap:8px;margin-top:12px}
+.tabs button{flex:1;padding:8px;font-size:11px;font-family:inherit;letter-spacing:.08em;cursor:pointer;
+  border:1px solid rgba(var(--inkrgb),.2);background:transparent;color:var(--mut);border-radius:2px}
+.tabs button.on{background:var(--btnbg);border-color:var(--btnbg);color:var(--btntxt)}
+.rrows{margin-top:10px;font-size:11px;color:var(--soft);line-height:1.9;text-align:left}
+.rrows .row{display:flex;justify-content:space-between;border-bottom:1px dotted rgba(var(--inkrgb),.14);padding:3px 0;gap:8px}
+.rrows b{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.rate{margin-top:10px;text-align:left}
+.rate-label{display:flex;justify-content:space-between;font-size:11px;color:var(--soft)}
+.rate-label b{font-variant-numeric:tabular-nums}
+.rate-bar{height:6px;background:rgba(var(--inkrgb),.1);border-radius:1px;margin-top:6px;overflow:hidden}
+.rate-bar i{display:block;height:100%;width:0;transition:width .3s;background:#3c7a63}
+.racts{display:flex;gap:8px;margin-top:14px}
+.racts .btn{padding:11px;font-size:13px;letter-spacing:.1em}
+.rmsg{margin-top:8px;font-size:12px;letter-spacing:.06em;min-height:16px}
+.rmsg.ok{color:#3c7a63}
+.rmsg.bad{color:var(--acc)}
+
+/* 战斗 */
+.battle{flex:1;display:flex;flex-direction:column;gap:8px}
+.bt-top{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 0}
+.bt-r{font-size:11px;letter-spacing:.16em;color:var(--ink);font-weight:700}
+.bt-vs{font-size:9px;letter-spacing:.4em;color:var(--mut2)}
+.bt-s{font-size:10px;letter-spacing:.1em;color:var(--mut);max-width:45%;text-align:right;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt-arena{display:flex;align-items:stretch;gap:0}
+.side{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:12px 9px 11px;position:relative;border:1px solid rgba(var(--inkrgb),.16);
+  background:rgba(var(--paperrgb),.55)}
+.side.me{background:linear-gradient(160deg,rgba(var(--coolrgb),.26),rgba(var(--paperrgb),.5) 58%)}
+.side.enemy{background:linear-gradient(200deg,rgba(var(--accrgb),.26),rgba(var(--paperrgb),.5) 58%)}
+.vsline{width:22px;flex:none;display:flex;align-items:center;justify-content:center;position:relative}
+.vsline::before{content:"";position:absolute;top:6px;bottom:6px;width:1px;
+  background:linear-gradient(180deg,transparent,rgba(var(--inkrgb),.22),transparent)}
+.vsline span{position:relative;font-size:8px;letter-spacing:.2em;color:var(--mut2);
+  background:var(--appbg);padding:5px 0;writing-mode:vertical-rl}
+.fp{width:46px;height:46px;flex:none;display:grid;place-items:center;font-size:18px;font-weight:900;
+  border:2px solid currentColor;border-radius:3px;position:relative}
+.bnm{font-size:13px;font-weight:900;letter-spacing:.02em;margin-top:7px;max-width:100%;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.btag{font-size:9px;letter-spacing:.1em;margin-top:3px;max-width:100%;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bel{font-size:9px;letter-spacing:.06em;color:var(--mut);margin-top:2px;max-width:100%;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ringdots{display:flex;gap:3px;margin-top:6px;flex-wrap:wrap;justify-content:center}
+.ringdots i{width:6px;height:6px;border-radius:50%;display:block;border:1px solid currentColor}
+.ringdots i.off{border-color:rgba(var(--inkrgb),.25)}
+.hpbar{width:100%;height:5px;background:rgba(var(--inkrgb),.14);overflow:hidden;margin-top:8px;position:relative}
+.hpfill{display:block;height:100%;width:100%;transition:width .28s ease}
+.hpfill.eh{background:linear-gradient(90deg,var(--acc),rgba(var(--accrgb),.55))}
+.hpfill.mh{background:linear-gradient(90deg,var(--cool),rgba(var(--coolrgb),.55))}
+.hpnum{font-size:10px;font-variant-numeric:tabular-nums;margin-top:3px;letter-spacing:.02em;font-weight:700}
+.hpnum.eh{color:var(--acc)}
+.hpnum.mh{color:var(--cool)}
+
+.statuses{display:flex;gap:6px;margin-top:7px;min-height:15px;flex-wrap:wrap}
+.stline{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap;justify-content:center}
+.st{font-size:9px;padding:1px 6px;border-radius:2px;background:rgba(var(--accrgb),.09);
+  color:#a53a2c;border:1px solid rgba(var(--accrgb),.3)}
+.log{flex:1;min-height:70px;overflow-y:auto;font-size:11px;line-height:1.9;color:var(--soft);
+  background:rgba(var(--paperrgb),.38);padding:9px 11px;border:1px solid rgba(var(--inkrgb),.1);
+  border-left:2px solid rgba(var(--accrgb),.35)}
+.log::-webkit-scrollbar{width:3px}
+.log::-webkit-scrollbar-thumb{background:rgba(var(--inkrgb),.25)}
+.log .hl{color:var(--gold);font-weight:700}
+.log .bad{color:#a53a2c}
+.float{position:absolute;left:50%;top:8px;transform:translateX(-50%);font-size:20px;font-weight:900;
+  animation:fl .85s ease-out forwards;pointer-events:none;font-variant-numeric:tabular-nums;
+  text-shadow:0 0 10px currentColor,0 1px 2px rgba(0,0,0,.35);z-index:3}
+@keyframes fl{0%{transform:translate(-50%,6px) scale(.8);opacity:0}
+  22%{transform:translate(-50%,-4px) scale(1.08);opacity:1}
+  100%{transform:translate(-50%,-44px) scale(1);opacity:0}}
+.cmd{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+.cmd:empty{display:none}
+.cmd button{padding:6px 3px 5px;border:1px solid rgba(var(--accrgb),.4);background:rgba(var(--paperrgb),.55);
+  color:var(--ink);font-family:inherit;cursor:pointer;display:flex;flex-direction:column;
+  align-items:center;gap:0;line-height:1.35;min-width:0}
+.cmd button .lbl{font-size:8px;letter-spacing:.1em;color:var(--mut2);line-height:1.2}
+.cmd button .nm2{font-size:11px;font-weight:700;letter-spacing:.01em;max-width:100%;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmd button .pc{font-size:9px;color:var(--acc);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.cmd button.ba{grid-column:1/-1;flex-direction:row;justify-content:center;gap:8px;padding:9px 4px;
+  border-color:rgba(var(--inkrgb),.42);background:rgba(var(--inkrgb),.06);letter-spacing:.2em}
+.cmd button.ba .nm2{font-size:11px;letter-spacing:.2em;font-weight:700}
+.cmd button.ba .pc{letter-spacing:.04em}
+.cmd button.bd{border-color:rgba(var(--gold),.55);background:rgba(var(--gold),.08)}
+.cmd button.bd .nm2,.cmd button.bd .pc{color:var(--gold)}
+.cmd button.bd .lbl{color:rgba(var(--gold),.8)}
+.cmd button[disabled]{opacity:.38;cursor:default}
+.cmd button[disabled].bd{background:rgba(var(--inkrgb),.05)}
+.cmd.auto button:not([disabled]){opacity:.72}
+.cmd button.flash{background:rgba(var(--accrgb),.28);border-color:var(--acc);color:var(--acc);
+  box-shadow:0 0 10px rgba(var(--accrgb),.45)}
+.cmd button:active{transform:translateY(1px)}
+.bt-bottom{display:flex;gap:8px;align-items:stretch;margin-top:8px}
+.autobtn{flex:none;padding:9px 13px;font-family:inherit;font-size:11px;letter-spacing:.14em;
+  border:1px solid rgba(var(--accrgb),.55);background:rgba(var(--accrgb),.12);color:var(--acc);
+  cursor:pointer;font-weight:700}
+.autobtn.off{border-color:rgba(var(--inkrgb),.25);background:transparent;color:var(--mut)}
+.speedbar{flex:1;display:flex;gap:8px}
+.speedbar button{flex:1;padding:9px;border-radius:2px;font-size:12px;cursor:pointer;font-family:inherit;
+  background:rgba(var(--paperrgb),.5);border:1px solid rgba(var(--inkrgb),.16);color:var(--mut)}
+.speedbar button.on{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.banner{text-align:center;font-size:15px;font-weight:900;letter-spacing:.3em;padding:11px;
+  border-radius:2px;margin-top:4px}
+.banner.win{color:var(--acc);background:rgba(var(--accrgb),.08);border:1px solid rgba(var(--accrgb),.4)}
+.banner.lose{color:var(--soft);background:rgba(var(--inkrgb),.07);border:1px solid rgba(var(--inkrgb),.3)}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- 标题 -->
+  <section id="v-title" class="view active">
+    <div class="center-col">
+      <div class="logo">
+        <h1>魂 环 纪 元</h1>
+        <div class="sub">AWAKEN YOUR MARTIAL SOUL</div>
+        <div class="seal">斗 罗 大 陆</div>
+      </div>
+      <div style="width:100%">
+        <button class="btn sealbtn" id="btnNew">开 始 游 戏</button>
+        <button class="btn ghost" id="btnContinue" style="margin-top:10px;display:none">继 续 游 戏</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 起名 -->
+  <section id="v-name" class="view">
+    <div class="center-col">
+      <div style="text-align:center">
+        <h2>报 上 名 号</h2>
+        <div class="hint">这个名字会被刻在斗罗大陆上</div>
+      </div>
+      <input class="nameline" id="nameInput" maxlength="6" placeholder="请输入姓名">
+      <button class="btn sealbtn" id="btnName" disabled>确 定</button>
+    </div>
+  </section>
+
+  <!-- 觉醒 -->
+  <section id="v-awaken" class="view">
+    <div style="display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center">
+      <div style="text-align:center">
+        <h2>武 魂 觉 醒</h2>
+        <div class="hint" id="awHint" style="margin-top:6px">血脉深处的力量正在苏醒</div>
+      </div>
+      <div id="awCards" style="display:flex;flex-direction:column;gap:10px"></div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button class="btn sealbtn" id="btnAwaken">觉 醒</button>
+        <button class="btn ghost" id="btnReroll" style="display:none;font-size:13px;padding:11px">重 新 觉 醒</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 先天魂力 -->
+  <section id="v-innate" class="view">
+    <div class="center-col">
+      <div style="text-align:center">
+        <div class="hint" style="margin:0 0 6px">先 天 魂 力</div>
+        <div class="innate-num"><span>10</span><small>级</small></div>
+        <div class="innate-badge">先天满魂力</div>
+      </div>
+      <div class="innate-desc" id="innateDesc">—</div>
+      <button class="btn sealbtn" id="btnEnter" style="width:100%">踏 入 大 陆</button>
+    </div>
+  </section>
+
+  <!-- 游戏主壳 -->
+  <section id="v-game" class="view">
+    <div class="gtop">
+      <div>
+        <div class="nm" id="gName">—</div>
+        <div class="lv" id="gLv">等级 10 · 第 1 关</div>
+      </div>
+      <div class="coin">金魂币<br><b id="gCoin">0</b></div>
+    </div>
+
+    <div class="pages" id="pages">
+
+      <!-- 角色 -->
+      <div class="page active" id="p-character">
+        <div class="card">
+          <div class="hero">
+            <div class="avatar" id="cAvatar">魂</div>
+            <div style="flex:1;min-width:0">
+              <div><span class="hname" id="cName2">—</span><span class="hdou" id="cDou">· 斗罗</span></div>
+              <div class="hlv"><span class="lvchip" id="cLvChip">Lv.10</span><span class="hrank" id="cTitle">魂师</span></div>
+              <div class="hmain" id="cSub">—</div>
+            </div>
+          </div>
+          <div class="subsoul" id="cSecond" style="display:none">—</div>
+          <div class="power">
+            <div class="power-label">战 力</div>
+            <div class="power-num" id="cPower">—</div>
+          </div>
+          <div class="infogrid" id="cInfo"></div>
+          <div class="gateline" id="cGate"></div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-title"><span>五 维 属 性</span><span id="cMainTag">—</span></div>
+          <div class="stats" id="cStats"></div>
+          <div class="stats" id="cExtra"></div>
+          <div style="margin-top:10px;font-size:11px;color:var(--soft);line-height:1.7" id="cPassive">—</div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-title"><span>魂 骨 装 备</span><span id="boneCount">0/6</span></div>
+          <div class="bones" id="boneGrid"></div>
+          <div class="hintline">击败魂兽有几率掉落魂骨，年限更高者自动替换</div>
+        </div>
+      </div>
+
+      <!-- 背包 -->
+      <div class="page" id="p-inventory">
+        <div class="sec" style="margin-top:0">
+          <div class="sec-title"><span>货 币</span><span></span></div>
+          <div class="grid4">
+            <div class="slot"><div class="ic">◉</div><div class="nm">金魂币</div><div class="qt" id="bagCoin">0</div></div>
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-title"><span>材 料</span><span id="bagCount">0</span></div>
+          <div class="grid4" id="bagGrid"></div>
+        </div>
+      </div>
+
+      <!-- 地图 -->
+      <div class="page" id="p-map">
+        <div class="sec" style="margin-top:0">
+          <div class="sec-title"><span>猎 场</span><span id="mapProgress">0/12</span></div>
+          <div id="mapList"></div>
+        </div>
+      </div>
+
+      <!-- 魂环 -->
+      <div class="page" id="p-soulring">
+        <div class="tabs" id="ringTabs" style="display:none">
+          <button data-t="0" class="on" id="rTab0">主修武魂</button>
+          <button data-t="1" id="rTab1">次修武魂</button>
+        </div>
+
+        <div class="sec" style="margin-top:10px">
+          <div class="sec-title"><span id="slotTitle">魂 环 槽</span><span id="slotCount">0/9</span></div>
+          <div class="rings" id="ringSlots"></div>
+          <div style="font-size:10px;color:var(--mut);letter-spacing:.08em;margin-top:8px">轻点已吸收的魂环可查看详情</div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-title"><span>待 吸 收</span><span id="pendCount">0</span></div>
+          <div id="pendList"></div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-title"><span>最 佳 魂 环 年 限</span><span id="bestTag">主修</span></div>
+          <div class="bestgrid" id="bestGrid"></div>
+          <div class="hintline" id="bestHint">超过最佳年限，成功率下降</div>
+        </div>
+      </div>
+
+      <!-- 转世 -->
+      <div class="page" id="p-rebirth">
+        <div class="sec" style="margin-top:0">
+          <div class="sec-title"><span>转 世 重 修</span><span id="rbCount">0 次</span></div>
+          <div style="font-size:11px;color:var(--soft);line-height:2;margin-top:8px">
+            达到 99 级方可转世。转世后一切归零：等级回到 10 级，<br>
+            魂环、魂骨、背包、魂币、修为、猎场进度全部清空。<br>
+            每转世一次，<b style="color:var(--acc)">魂环年限上限在上一世基础上 +50%</b>，<b style="color:var(--acc)">全属性擢升 5%</b>。
+          </div>
+          <div class="rbline">
+            <span class="rbk">新 名</span>
+            <input class="rbin" id="rbName" maxlength="8" placeholder="不改名可留空">
+          </div>
+          <div class="rbsel">
+            <button class="rbbtn on" id="rbKeep" data-k="keep">继承武魂</button>
+            <button class="rbbtn" id="rbRoll" data-k="reroll">重新觉醒</button>
+          </div>
+          <div class="hintline" id="rbTip">转世后保留武魂，其余全部清零</div>
+          <button class="btn sealbtn sm" id="btnRebirth" style="margin-top:10px">转 世 重 修</button>
+          <div class="rbdone" id="rbMsg"></div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-title"><span>轮 回 加 持</span><span id="rbBonusTag">—</span></div>
+          <div id="rbBonusList"></div>
+        </div>
+      </div>
+
+      <div class="mask rbaw" id="rbAwMask">
+        <div class="rcard">
+          <div class="rtitle">转 世 重 修</div>
+          <div class="rbgen" id="rbAwGen">—</div>
+          <div class="rbawhint" id="rbAwHint">先觉醒武魂，满意后再决定是否重修</div>
+          <div class="rbawcards" id="rbAwCards"></div>
+          <div class="racts rbawacts">
+            <button class="btn ghost" id="rbAwCancel">取 消</button>
+            <button class="btn ghost" id="rbAwRoll">觉 醒</button>
+            <button class="btn sealbtn" id="rbAwOk" disabled>重修</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mask" id="rbMask">
+        <div class="rcard">
+          <div class="rtitle">转 世 重 修</div>
+          <div class="rbgen" id="rbGen">第 1 世 → 第 2 世</div>
+          <div class="rrows" id="rbMaskRows"></div>
+          <div class="racts">
+            <button class="btn ghost" id="rbCancel">取 消</button>
+            <button class="btn sealbtn" id="rbOk">确 认 转 世</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 更多 -->
+      <div class="page" id="p-more">
+        <div class="sec">
+          <div class="sec-title"><span>武 魂 图 鉴</span><span>36 种</span></div>
+          <div id="codexList" style="margin-top:8px"></div>
+        </div>
+        <div class="sec">
+          <div class="sec-title"><span>主 题 设 置</span><span id="themeName">宣纸</span></div>
+          <div class="theme-grid" id="themeGrid"></div>
+          <div class="hintline">切换界面配色，立即生效并记住选择</div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-title"><span>系 统</span><span></span></div>
+          <button class="btn ghost sm" id="btnReset2" style="margin-top:10px">重 新 开 始</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="nav" id="nav">
+      <button data-p="character" class="on"><i>◈</i>角色</button>
+      <button data-p="inventory"><i>▤</i>背包</button>
+      <button data-p="map"><i>◭</i>地图</button>
+      <button data-p="soulring"><i>◯</i>魂环</button>
+      <button data-p="rebirth"><i>⟳</i>转世</button>
+      <button data-p="more"><i>⋯</i>更多</button>
+    </div>
+  </section>
+
+  <!-- 战斗 -->
+  <section id="v-battle" class="view">
+    <div class="battle">
+      <div class="bt-top">
+        <span class="bt-r" id="btRound">第 1 回合</span>
+        <span class="bt-vs">对 战</span>
+        <span class="bt-s" id="btStage">—</span>
+      </div>
+
+      <div class="bt-arena">
+        <div class="side me" id="u-me">
+          <div class="fp" id="mFace">魂</div>
+          <div class="bnm" id="mName">—</div>
+          <div class="btag" id="mQual">—</div>
+          <div class="bel" id="mElT">—</div>
+          <div class="ringdots" id="mRings"></div>
+          <div class="hpbar"><i class="hpfill mh" id="mHpBar"></i></div>
+          <div class="hpnum mh" id="mHp">—</div>
+          <div class="stline" id="mStatus"></div>
+        </div>
+        <div class="vsline"><span>战</span></div>
+        <div class="side enemy" id="u-enemy">
+          <div class="fp" id="eFace">魂</div>
+          <div class="bnm" id="eName">—</div>
+          <div class="btag" id="eQual">—</div>
+          <div class="bel" id="eElT">—</div>
+          <div class="hpbar"><i class="hpfill eh" id="eHpBar"></i></div>
+          <div class="hpnum eh" id="eHp">—</div>
+          <div class="stline" id="eStatus"></div>
+        </div>
+      </div>
+
+      <div class="log" id="battleLog"></div>
+      <div class="cmd" id="cmdBar"></div>
+
+      <div class="bt-bottom">
+        <button class="autobtn on" id="btnAuto">自 动</button>
+        <div class="speedbar" id="speedbar">
+          <button data-s="1" class="on">1x</button>
+          <button data-s="2">2x</button>
+          <button data-s="4">4x</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 吸收弹层 -->
+  <div class="mask" id="ringMask">
+    <div class="rcard">
+      <div class="rtitle" id="rTitle">魂 环 吸 收</div>
+      <div class="orb" id="rOrb"><span class="orbring" id="orbRing"></span><span class="y" id="rYear">—</span><span class="n" id="rEl">—</span></div>
+      <div class="rname" id="rName">—</div>
+      <div class="rqual" id="rQual">—</div>
+      <div class="tabs" id="rTabs" style="display:none">
+        <button data-t="0" class="on" id="tabMain">主修武魂</button>
+        <button data-t="1" id="tabSub">次修武魂</button>
+      </div>
+      <div class="rrows" id="rRows"></div>
+      <div class="rate">
+        <div class="rate-label"><span>吸收成功率</span><b id="rRate">—</b></div>
+        <div class="rate-bar"><i id="rRateBar"></i></div>
+      </div>
+      <div class="racts">
+        <button class="btn sealbtn" id="btnAbsorbRing">吸 收</button>
+        <button class="btn ghost" id="btnDestroyRing">销 毁</button>
+        <button class="btn ghost" id="btnLater">稍 后</button>
+      </div>
+      <div class="rmsg" id="rMsg"></div>
+    </div>
+  </div>
+
+  <div class="mask glob" id="askMask">
+    <div class="rcard">
+      <div class="rtitle" id="askTitle">提 示</div>
+      <div class="askbody" id="askBody"></div>
+      <div class="racts">
+        <button class="btn ghost" id="askNo">取 消</button>
+        <button class="btn sealbtn" id="askYes">确 定</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= 配置 ================= */
+var EL = {
+  jin:  {n:'金', c:'var(--gold)', main:'atk', p:'受到伤害 -10%'},
+  mu:   {n:'木', c:'#3d7a34', main:'hp',  p:'每回合首次受伤回复 5% 生命'},
+  shui: {n:'水', c:'#2c6a8c', main:'hp',  p:'最大生命 +15%'},
+  huo:  {n:'火', c:'#b0432a', main:'atk', p:'造成伤害 50% 附加灼烧'},
+  tu:   {n:'土', c:'#7d5a2c', main:'def', p:'防御 +20%'},
+  feng: {n:'风', c:'#2b7a68', main:'spd', p:'速度 +20%，首回合双动'},
+  lei:  {n:'雷', c:'#62479b', main:'spd', p:'普攻命中 25% 眩晕 1 回合'},
+  guang:{n:'光', c:'var(--gold)', main:'spi', p:'暴击伤害 ×1.2'},
+  an:   {n:'暗', c:'#543a7d', main:'spi', p:'穿透 +20%'}
+};
+var ELKEYS = Object.keys(EL);
+var MAIN_CN = {atk:'攻击',hp:'生命',def:'防御',spd:'速度',spi:'精神'};
+var SHARES = {
+  atk:{atk:.545,hp:.148,def:.114,spd:.114,spi:.079},
+  hp: {atk:.188,hp:.473,def:.125,spd:.125,spi:.088},
+  def:{atk:.212,hp:.184,def:.364,spd:.141,spi:.099},
+  spd:{atk:.212,hp:.184,def:.141,spd:.364,spi:.099},
+  spi:{atk:.233,hp:.202,def:.155,spd:.155,spi:.255}
+};
+var UNIT = {atk:1, hp:10, def:2, spd:1, spi:1};
+var TIERS = [
+  {k:'废武魂', mul:0.50, w:12,  tb:2},
+  {k:'普通',   mul:0.65, w:22,  tb:3},
+  {k:'高级',   mul:0.85, w:22,  tb:3},
+  {k:'精英',   mul:1.10, w:16,  tb:4},
+  {k:'顶级',   mul:1.40, w:12,  tb:4},
+  {k:'超级',   mul:1.80, w:8,   tb:5},
+  {k:'史诗',   mul:2.40, w:5,   tb:5},
+  {k:'传说',   mul:3.10, w:2.2, tb:6},
+  {k:'神级',   mul:4.00, w:0.6, tb:7}
+];
+var POOL = [
+  [['蓝银草','mu'],['生锈镰刀','jin'],['锄头','tu']],
+  [['铁锤','jin'],['青藤','mu'],['溪流','shui'],['火折子','huo'],['风铃','feng']],
+  [['白虎','jin'],['鬼藤','mu'],['玄水龟','shui'],['赤炎狮','huo'],['岩甲犀','tu'],['疾风狼','feng'],['雷鸟','lei']],
+  [['白虎王','jin'],['幽冥灵猫','an'],['七宝琉璃塔','guang'],['蓝银王','mu']],
+  [['蓝电霸王龙','lei'],['昊天锤','jin'],['柔骨兔','mu'],['冰碧帝皇蝎','shui'],['火凤凰','huo']],
+  [['玄武龟','tu'],['幽冥灵猫王','an'],['九宝琉璃塔','guang'],['风影豹','feng']],
+  [['泰坦雪魔王','shui'],['赤王','huo'],['暗魔邪神虎','an'],['光明圣龙','guang'],['大地之王','tu']],
+  [['金龙王','jin'],['生命之树','mu'],['深海魔鲸王','shui'],['九幽雷帝','lei']],
+  [['修罗神','an'],['海神','shui'],['天使神','guang']]
+];
+var SKILLS = {
+  jin:  ['锋刃斩','破甲击','金锋突刺','裂金爪','碎钢拳','金龙啸',null,'金皇裁决','万剑归宗'],
+  mu:   ['藤蔓缠','荆棘刺','青木爆','缠绕绞杀','生命汲取','万木朝宗',null,'森罗万象','月华藤海'],
+  shui: ['水箭','寒冰锥','漩涡绞','玄冰锁','冰封千里','潮汐怒涛',null,'极寒深渊','海神之怒'],
+  huo:  ['火球','烈焰掌','焚身爆','凤凰火线','灼日焚天','天火流星',null,'不灭之火','赤炎灭世'],
+  tu:   ['岩拳','落石','地刺突','山崩','大地之怒','泰坦践踏',null,'裂地沉渊','山岳镇压'],
+  feng: ['风刃','疾风刺','旋风斩','风卷残云','龙卷','疾影连斩',null,'风暴之眼','天风灭世'],
+  lei:  ['电击','雷掌','紫电闪','雷霆万钧','雷神之怒','九霄雷动',null,'天罚雷狱','雷帝降临'],
+  guang:['光刃','圣光击','光辉审判','净化','圣光普照','天使之翼',null,'神圣裁决','创世之光'],
+  an:   ['暗影刺','腐蚀','黑暗侵蚀','幽冥爪','噬魂','暗夜降临',null,'深渊凝视','灭世黑莲']
+};
+var PCT = [0.8,1.0,1.3,1.6,1.9,2.2,0,2.6,3.2];
+
+var RING_SLOTS = [
+  {cap:423,    base:95, pen:3},
+  {cap:764,    base:95, pen:3},
+  {cap:1760,   base:85, pen:3},
+  {cap:5000,   base:85, pen:3},
+  {cap:12000,  base:70, pen:4},
+  {cap:30000,  base:70, pen:4},
+  {cap:70000,  base:70, pen:4},
+  {cap:100000, base:50, pen:4},
+  {cap:1000000,base:30, pen:5}
+];
+function subCap(level, idx){
+  var T;
+  if(level>=90) T=[1e6,1e6,1e6,1e6,1e6,1e6,1e6,1e6,1e6];
+  else if(level>=80) T=[3e4,4e4,4e4,5e4,6e4,7e4,8e4,15e4,0];
+  else if(level>=70) T=[3e4,3e4,4e4,4e4,5e4,5e4,6e4,0,0];
+  else if(level>=60) T=[1e4,2e4,2e4,2e4,3e4,4e4,0,0,0];
+  else if(level>=50) T=[6e3,8e3,1e4,2e4,2e4,0,0,0,0];
+  else if(level>=40) T=[5e3,6e3,7e3,1e4,0,0,0,0,0];
+  else if(level>=30) T=[3e3,5e3,6e3,0,0,0,0,0,0];
+  else if(level>=20) T=[3e3,5e3,0,0,0,0,0,0,0];
+  else if(level>=10) T=[900,0,0,0,0,0,0,0,0];
+  else T=[0,0,0,0,0,0,0,0,0];
+  return Math.round((T[idx] || 0) * capMul());
+}
+function slotNeed(idx){ return (idx+1)*10; }
+function ringLimit(level){ return Math.min(9, Math.floor(level/10)); }
+function rateMain(idx, years){
+  var s = RING_SLOTS[idx]; if(!s) return 0;
+  var capv = slotCap(idx);
+  if(years <= capv) return 100;
+  var over = (years - capv)/capv;
+  var steps = Math.floor(over/0.1);
+  return Math.max(0.01, Math.min(100, Math.round((s.base - steps*s.pen)*10)/10));
+}
+function rateSub(level, idx, years){
+  var cap = subCap(level, idx);
+  if(cap <= 0) return 0;
+  return years <= cap ? 100 : 0;
+}
+
+function skillPctOf(years){
+  var i = Math.max(10, years || 10);
+  function L(a,b,u){ return a + (b-a)*Math.max(0, Math.min(1, u)); }
+  var c;
+  if(i < 100)       c = L(0.165, 0.363, (i-10)/90);
+  else if(i < 1e3)  c = L(0.396, 0.792, (i-100)/900);
+  else if(i < 1e4)  c = L(0.825, 1.122, (i-1e3)/9e3);
+  else if(i < 1e5)  c = L(1.155, 1.782, (i-1e4)/9e4);
+  else if(i < 2e5)  c = L(1.815, 3.795, (i-1e5)/1e5);
+  else if(i < 5e5)  c = L(3.96, 6.435, (i-2e5)/3e5);
+  else if(i < 8e5)  c = L(6.6, 9.075, (i-5e5)/3e5);
+  else if(i < 1e6)  c = L(9.24, 10.395, (i-8e5)/2e5);
+  else              c = 10.56 * (1 + Math.floor((i-1e6)/1e5)*0.15);
+  return Math.max(0.1, c);
+}
+function ringEp(years){ return Math.round((years||0)*0.55); }
+function critOf(x){
+  if(!x) return 0;
+  return (typeof x.critRate === 'number' && isFinite(x.critRate)) ? x.critRate : ringCrit(x.years);
+}
+function cdmgOf(x){
+  if(!x) return 0;
+  return (typeof x.critDmg === 'number' && isFinite(x.critDmg)) ? x.critDmg : ringCdmg(x.years);
+}
+function epOf(x){
+  if(!x) return 0;
+  return (typeof x.ep === 'number' && isFinite(x.ep)) ? x.ep : ringEp(x.years);
+}
+function ringCrit(years){ return years*3.6e-6; }
+function ringCdmg(years){ return years*7.8e-6; }
+
+/* 原著魂环配色：十年白 · 百年黄 · 千年紫 · 万年黑 · 十万年红 · 百万年赤金 */
+function ringColor(y){
+  if(y < 100)  return {c:'#eae5d7', t:'#efeade'};
+  if(y < 1e3)  return {c:'#e3be4a', t:'#f0cd63'};
+  if(y < 1e4)  return {c:'#9a6bd0', t:'#bd93ef'};
+  if(y < 1e5)  return {c:'#54545c', t:'#a9a9b2'};
+  if(y < 1e6)  return {c:'#cf3b30', t:'#e9675a'};
+  return {c:'#e8b45a', t:'#f6d489'};
+}
+/* 原著魂环外观：带锯齿的细环 + 四向芒刺 */
+function ringSVG(c, simple){
+  var s = '', i, a, ca, sa, r1, r2, w, op, D = 6.2831853;
+  function L(x1, y1, x2, y2, wd, o){ return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+
+    '" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke-width="'+wd+'" opacity="'+o+'"/>'; }
+  function sp(k, ang){
+    var base = '<g transform="rotate('+ang+' 0 0)">';
+    if(k === 1){
+      base += '<path d="M0 -66 L3.2 -50 L0 -43 L-3.2 -50 Z" stroke-width=".85"/>' +
+              '<path d="M0 -64.5 L0 -45" stroke="#fff" stroke-width=".45" opacity=".45"/>' +
+              '<path d="M3.2 -50 L8.6 -55.4" stroke-width=".6"/>' +
+              '<path d="M-3.2 -50 L-8.6 -55.4" stroke-width=".6"/>' +
+              '<path d="M0 -43 L0 -33" stroke-width=".4" opacity=".6"/>';
+    }else{
+      base += '<path d="M0 -58.5 L2.9 -50 L0 -46.4 L-2.9 -50 Z" stroke-width=".7"/>' +
+              '<path d="M2.9 -50 L6.4 -53.4" stroke-width=".45"/>' +
+              '<path d="M-2.9 -50 L-6.4 -53.4" stroke-width=".45"/>';
+    }
+    return base + '</g>';
+  }
+  if(simple){
+    s += '<circle r="52" stroke-width=".9"/>' +
+         '<circle r="45.6" stroke-width=".4" opacity=".7"/>' +
+         '<circle r="38.6" stroke-width=".6" opacity=".8"/>';
+    for(i = 0; i < 4; i++) s += sp(1, i * 90);
+    return '<svg viewBox="-68 -68 136 136" preserveAspectRatio="xMidYMid meet" style="color:'+c+
+      '" fill="none" stroke="'+c+'" stroke-linecap="round">'+s+'</svg>';
+  }
+  /* 环带：多层细圈 */
+  s += '<circle r="52" stroke-width="1.05"/>' +
+       '<circle r="50.2" stroke-width=".32" opacity=".9"/>' +
+       '<circle r="47.6" stroke-width=".26" opacity=".6"/>' +
+       '<circle r="44.4" stroke-width=".5" opacity=".9"/>' +
+       '<circle r="40.8" stroke-width=".26" opacity=".55"/>' +
+       '<circle r="37.6" stroke-width="1"/>';
+  /* 齿刻 */
+  for(i = 0; i < 72; i++){
+    a = i / 72 * D; ca = Math.cos(a); sa = Math.sin(a);
+    r1 = 38.6;
+    r2 = (i % 6 === 0) ? 51.4 : (i % 2 === 0 ? 46.2 : 42.6);
+    w  = (i % 6 === 0) ? .55 : .3;
+    op = (i % 6 === 0) ? .95 : .6;
+    s += L(ca * r1, sa * r1, ca * r2, sa * r2, w, op);
+  }
+  /* 环带圆点与菱格 */
+  for(i = 0; i < 24; i++){
+    a = i / 24 * D + 0.13; ca = Math.cos(a); sa = Math.sin(a);
+    s += '<circle cx="'+(ca*47.8).toFixed(1)+'" cy="'+(sa*47.8).toFixed(1)+
+      '" r="'+(i % 2 ? .85 : .6)+'" fill="'+c+'" stroke="none" opacity=".88"/>';
+  }
+  for(i = 0; i < 12; i++){
+    a = i / 12 * D; ca = Math.cos(a); sa = Math.sin(a);
+    s += '<rect x="'+(ca*44.6-1.1).toFixed(1)+'" y="'+(sa*44.6-1.6).toFixed(1)+
+      '" width="2.2" height="3.2" stroke-width=".45" opacity=".75" transform="rotate('+
+      (a*180/3.14159+90).toFixed(1)+' '+(ca*44.6).toFixed(1)+' '+(sa*44.6).toFixed(1)+')"/>';
+  }
+  /* 12 根芒刺：4 根主芒 + 8 根短芒 */
+  for(i = 0; i < 12; i++) s += sp(i % 3 === 0 ? 1 : 0, i * 30);
+  /* 环内小四芒星 */
+  for(i = 0; i < 4; i++){
+    var ang = i * 90, cx = Math.sin(ang * Math.PI / 180) * 33, cy = -Math.cos(ang * Math.PI / 180) * 33;
+    s += '<g transform="translate('+cx.toFixed(1)+' '+cy.toFixed(1)+') rotate('+ang+')">' +
+      '<path d="M0 -6 L1.2 -1.2 L6 0 L1.2 1.2 L0 6 L-1.2 1.2 L-6 0 L-1.2 -1.2 Z" ' +
+      'stroke="#fff" stroke-width=".55" opacity=".82"/></g>';
+  }
+  return '<svg viewBox="-68 -68 136 136" preserveAspectRatio="xMidYMid meet" style="color:'+c+
+    '" fill="none" stroke="'+c+'" stroke-linecap="round">'+s+'</svg>';
+}
+function qualOf(years){
+  var lb = years < 100 ? '十年' : years < 1e3 ? '百年' : years < 1e4 ? '千年'
+         : years < 1e5 ? '万年' : years < 1e6 ? '十万年' : '神级';
+  return {label: lb, c: ringColor(years).t};
+}
+function fmtYears(y){
+  y = Math.round(Number(y) || 0);
+  return y + '年';
+}
+
+/* 猎场 12 关 */
+var STAGES = [
+  {n:'日月山脉 · 外围', lo:100,   hi:600,   lv:1},
+  {n:'日月山脉 · 山腰', lo:500,   hi:1200,  lv:10},
+  {n:'星斗大森林 · 边缘', lo:1000,  hi:3000,  lv:18},
+  {n:'星斗大森林 · 深处', lo:3000,  hi:9999,  lv:26},
+  {n:'星斗大森林 · 核心', lo:1e4,   hi:3e4,   lv:34},
+  {n:'极北之地 · 冰原', lo:3e4,   hi:6e4,   lv:42},
+  {n:'极北之地 · 雪峰', lo:6e4,   hi:99999, lv:50},
+  {n:'落日森林 · 古木', lo:1e5,   hi:2e5,   lv:58},
+  {n:'深海 · 魔鲸海域', lo:2e5,   hi:5e5,   lv:66},
+  {n:'海神岛 · 试炼之路', lo:5e5,   hi:8e5,   lv:74},
+  {n:'神界 · 边缘',    lo:8e5,   hi:1e6,   lv:82},
+  {n:'神界 · 神考之巅', lo:1e6,   hi:2e6,   lv:90}
+];
+var BONE_PARTS = [
+  {k:'head',  n:'头骨'},
+  {k:'torso', n:'躯干骨'},
+  {k:'larm',  n:'左臂骨'},
+  {k:'rarm',  n:'右臂骨'},
+  {k:'lleg',  n:'左腿骨'},
+  {k:'rleg',  n:'右腿骨'}
+];
+var ENEMY_NAMES = ['幽冥狼','铁甲犀','赤炎豹','风刃雕','玄水蛇','石甲熊','雷纹虎','噬魂蛛','金背蝎'];
+var MATS = [
+  {id:'pifu', n:'兽皮', ic:'❖'},
+  {id:'xue',  n:'魂兽血', ic:'◆'},
+  {id:'gu',   n:'魂骨碎片', ic:'◈'},
+  {id:'jing', n:'魂晶', ic:'◇'},
+  {id:'cao',  n:'仙草', ic:'✿'}
+];
+
+/* ================= 状态 ================= */
+var KEY = 'hunhuan_era_v4';
+var THEMES = [
+  {k:'paper',  n:'宣 纸', bg:'#f0e7d5', ac:'#b23a2e', fg:'#231d17'},
+  {k:'night',  n:'玄 夜', bg:'#12100d', ac:'#c9a227', fg:'#e8dfce'},
+  {k:'celadon',n:'青 瓷', bg:'#e4ece8', ac:'#2f6f63', fg:'#1f3330'},
+  {k:'crimson',n:'血 月', bg:'#160a0b', ac:'#d4453a', fg:'#f0e2dc'},
+  {k:'star',   n:'星 穹', bg:'#0c1120', ac:'#6fa8ff', fg:'#dce8ff'}
+];
+function curTheme(){
+  try{ var t = localStorage.getItem('hh_theme'); return t || 'star'; }catch(e){ return 'star'; }
+}
+function applyTheme(k){
+  document.documentElement.setAttribute('data-theme', k || 'paper');
+  try{ localStorage.setItem('hh_theme', k || 'paper'); }catch(e){}
+  renderThemes();
+}
+function renderThemes(){
+  var cur = curTheme().replace('paper','paper');
+  var g = $('#themeGrid');
+  if(!g) return;
+  g.innerHTML = THEMES.map(function(t){
+    return '<div class="th-item'+(t.k===cur?' on':'')+'" data-k="'+t.k+'">'+
+      '<div class="th-dot" style="background:'+t.bg+';color:'+t.ac+'">魂</div>'+
+      '<div class="th-nm">'+t.n+'</div></div>';
+  }).join('');
+  var items = g.querySelectorAll('.th-item');
+  for(var i=0;i<items.length;i++){
+    items[i].onclick = function(){ applyTheme(this.dataset.k); };
+  }
+  var nameEl = $('#themeName');
+  if(nameEl){
+    var cur2 = curTheme();
+    for(var j=0;j<THEMES.length;j++){ if(THEMES[j].k === cur2){ nameEl.textContent = THEMES[j].n.replace(/ /g,''); } }
+  }
+}
+
+var S = null, pending = null, roll = null, B = null;
+var curRing = null, curTab = 0, ringTab = 0, curPage = 'character';
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ var d = JSON.parse(raw); if(d && d.soul) return d; }
+  }catch(e){}
+  return null;
+}
+
+/* ================= 数值 ================= */
+function mulOf(soul){ return TIERS[soul.tierIdx].mul; }
+function totalMul(soul){
+  if(!soul.second) return mulOf(soul);
+  return (mulOf(soul) + mulOf(soul.second))/2 + 0.3;
+}
+function allRings(){
+  var a = (S.rings||[]).slice();
+  if(S.second) a = a.concat(S.rings2||[]);
+  return a;
+}
+function ascendMul(){ return 1 + 0.05*(S.rebirth||0); }      /* 全属性擢升 +5%/世 */
+function capMul(){ return Math.pow(1.5, S.rebirth || 0); }  /* 每世在上一世基础上 +50% */
+function capPct(n){
+  var v = (Math.pow(1.5, n || 0) - 1) * 100;
+  return (Math.round(v * 10) / 10).toString();
+}
+function slotCap(idx){
+  var z = RING_SLOTS[idx]; if(!z) return 0;
+  return Math.round(z.cap * capMul());
+}
+function totalEP(soul){
+  var ep = (500 + 260*(soul.level-1)) * totalMul(soul);
+  allRings().forEach(function(r){ ep += epOf(r); });
+  BONE_PARTS.forEach(function(bp){
+    var b = S.bones && S.bones[bp.k];
+    if(b) ep += epOf(b);
+  });
+  return ep;
+}
+function buildPanel(soul){
+  var base = totalEP(soul);
+  var lvEP = (500 + 260*(soul.level-1)) * totalMul(soul);
+  var sh = SHARES[EL[soul.el].main];
+  var e = {atk:lvEP*sh.atk, hp:lvEP*sh.hp, def:lvEP*sh.def, spd:lvEP*sh.spd, spi:lvEP*sh.spi};
+  allRings().forEach(function(r){
+    var rs = SHARES[EL[r.el] ? EL[r.el].main : 'atk'], rep0 = epOf(r);
+    e.atk += rep0*rs.atk; e.hp += rep0*rs.hp; e.def += rep0*rs.def;
+    e.spd += rep0*rs.spd; e.spi += rep0*rs.spi;
+  });
+  var boneCrit = 0, boneCdmg = 0;
+  BONE_PARTS.forEach(function(bp){
+    var b = S.bones && S.bones[bp.k];
+    if(!b) return;
+    var bs = SHARES[EL[b.el] ? EL[b.el].main : 'atk'], bep = epOf(b);
+    e.atk += bep*bs.atk; e.hp += bep*bs.hp; e.def += bep*bs.def;
+    e.spd += bep*bs.spd; e.spi += bep*bs.spi;
+    boneCrit += critOf(b); boneCdmg += cdmgOf(b);
+  });
+  var p = {
+    atk:Math.round(e.atk*UNIT.atk), hp:Math.round(e.hp*UNIT.hp),
+    def:Math.round(e.def*UNIT.def), spd:Math.round(e.spd*UNIT.spd),
+    spi:Math.round(e.spi*UNIT.spi)
+  };
+  var els = [soul.el].concat(soul.second ? [soul.second.el] : []);
+  if(els.indexOf('shui')>=0) p.hp  = Math.round(p.hp*1.15);
+  if(els.indexOf('tu')>=0)   p.def = Math.round(p.def*1.2);
+  if(els.indexOf('feng')>=0) p.spd = Math.round(p.spd*1.2);
+
+  /* 转世：全属性擢升，最后一层独立乘算 */
+  var asc = ascendMul();
+  if(asc !== 1){
+    p.atk = Math.round(p.atk*asc); p.hp = Math.round(p.hp*asc);
+    p.def = Math.round(p.def*asc); p.spd = Math.round(p.spd*asc);
+    p.spi = Math.round(p.spi*asc); base = base*asc;
+  }
+
+  var crit = 0.10 + boneCrit, cdmg = 1.50 + boneCdmg, pen = 0;
+  allRings().forEach(function(r){ crit += critOf(r); cdmg += cdmgOf(r); });
+  if(els.indexOf('guang')>=0) cdmg *= 1.2;
+  if(els.indexOf('an')>=0) pen += 0.20;
+  crit = Math.min(1, crit);
+  return {atk:p.atk, hp:p.hp, def:p.def, spd:p.spd, spi:p.spi,
+          base:Math.round(base), crit:crit, cdmg:cdmg, pen:pen, els:els, level:soul.level};
+}
+function calcDamage(att, dfn, pct){
+  var d = att.base * pct;
+  d *= 1 + att.spi/(att.spi + 3000);
+  var eff = dfn.def * (1 - (att.pen||0));
+  var K = 100*att.level + 500;
+  d *= K/(K + eff);
+  var crit = false;
+  if(Math.random() < att.crit){ d *= att.cdmg; crit = true; }
+  if(dfn.els && dfn.els.indexOf('jin')>=0) d *= 0.9;
+  return {v:Math.max(1, Math.round(d)), crit:crit};
+}
+function skillListFor(soul, rings){
+  var base = SKILLS[soul.el], out = [];
+  for(var i=0;i<9;i++){
+    if(i === 6){ out.push(null); continue; }
+    var r = rings && rings[i];
+    out.push({
+      name: base[i],
+      pct: r ? skillPctOf(r.years) : PCT[i],
+      ring: !!r,
+      years: r ? r.years : 0
+    });
+  }
+  return out;
+}
+
+/* ================= 觉醒 ================= */
+function pickTier(){
+  var total = TIERS.reduce(function(a,t){ return a+t.w; }, 0);
+  var r = Math.random()*total;
+  for(var i=0;i<TIERS.length;i++){ r -= TIERS[i].w; if(r<=0) return i; }
+  return 1;
+}
+function awakenOne(){
+  var ti = pickTier(), pool = POOL[ti];
+  var pk = pool[Math.floor(Math.random()*pool.length)];
+  return {name:pk[0], el:pk[1], tierIdx:ti, level:1};
+}
+
+/* ================= 基础工具 ================= */
+var $ = function(s){ return document.querySelector(s); };
+function show(id){
+  var vs = document.querySelectorAll('.view');
+  for(var i=0;i<vs.length;i++) vs[i].classList.remove('active');
+  $('#'+id).classList.add('active');
+}
+var BIG_UNITS = [
+  ['极', 1e48], ['载', 1e44], ['正', 1e40], ['涧', 1e36], ['沟', 1e32],
+  ['穰', 1e28], ['秭', 1e24], ['垓', 1e20], ['京', 1e16], ['兆', 1e12],
+  ['亿', 1e8], ['万', 1e4]
+];
+function fmtDigits(x){
+  if(x >= 1e6) return x.toExponential(2);
+  if(x >= 100) return x.toFixed(0);
+  if(x >= 10)  return x.toFixed(1);
+  return x.toFixed(2);
+}
+function fmt(n){
+  n = Number(n);
+  if(!isFinite(n)) return '—';
+  var neg = n < 0 ? '-' : '';
+  n = Math.abs(n);
+  if(n < 1e5) return neg + String(Math.round(n));
+  for(var i = 0; i < BIG_UNITS.length; i++){
+    if(n >= BIG_UNITS[i][1]) return neg + fmtDigits(n / BIG_UNITS[i][1]) + BIG_UNITS[i][0];
+  }
+  return neg + String(Math.round(n));
+}
+function needExp(level){ return Math.round(180*level); }
+
+/* ================= 开局流程 ================= */
+function soulCardHTML(soul){
+  var t = TIERS[soul.tierIdx], el = EL[soul.el];
+  return '<div class="soul-name" style="color:'+el.c+'">'+soul.name+'</div>'+
+    '<div class="soul-meta">'+
+      '<span class="tag" style="color:'+el.c+'">'+el.n+'属性 · 主'+MAIN_CN[el.main]+'</span>'+
+      '<span class="tag" style="color:var(--gold)">'+t.k+' · ×'+t.mul.toFixed(2)+'</span>'+
+    '</div>'+
+    '<div style="margin-top:10px;font-size:12px;color:var(--soft);line-height:1.8">被动：'+el.p+'<br>真身持续 '+t.tb+' 回合</div>';
+}
+function renderAwaken(){
+  var wrap = $('#awCards');
+  wrap.innerHTML = '';
+  if(!pending || !pending.a){
+    wrap.innerHTML = '<div class="card" style="text-align:center;color:var(--mut2);font-size:13px;padding:30px 16px">尚未觉醒</div>';
+    $('#btnAwaken').textContent = '觉 醒';
+    $('#btnAwaken').disabled = false;
+    $('#btnAwaken').onclick = doAwaken;
+    $('#btnReroll').style.display = 'none';
+    return;
+  }
+  var list = [['a', pending.a]];
+  if(pending.b) list.push(['b', pending.b]);
+  list.forEach(function(item){
+    var d = document.createElement('div');
+    d.className = 'card';
+    d.innerHTML = soulCardHTML(item[1]);
+    if(pending.b){
+      d.classList.add('pick');
+      if(pending.chosen === item[0]) d.classList.add('sel');
+      d.onclick = function(){ pending.chosen = item[0]; renderAwaken(); };
+    }
+    wrap.appendChild(d);
+  });
+  $('#btnReroll').style.display = 'block';
+  if(pending.b && !pending.chosen){
+    $('#awHint').textContent = '双生武魂 —— 点击选择主武魂';
+    $('#btnAwaken').textContent = '请 选 择 主 武 魂';
+    $('#btnAwaken').disabled = true;
+    $('#btnAwaken').onclick = null;
+  }else{
+    $('#awHint').textContent = pending.b ? '另一武魂自动成为副武魂' : '血脉深处的力量正在苏醒';
+    $('#btnAwaken').disabled = false;
+    $('#btnAwaken').textContent = '确 认';
+    $('#btnAwaken').onclick = confirmAwaken;
+  }
+}
+function doAwaken(){
+  var a = awakenOne();
+  pending = {a:a, b:null, chosen:null};
+  if(Math.random() < 0.06){
+    var b = awakenOne(), guard = 0;
+    while(b.name === a.name && guard++ < 10) b = awakenOne();
+    pending.b = b;
+  }
+  renderAwaken();
+}
+var rbFlow = false;
+function finishRebirth(main, second, nm){
+  if(nm) S.name = nm.slice(0, 8);
+  S.rebirth = (S.rebirth||0)+1;
+  S.soul = main; S.soul.level = 10;
+  S.second = second || null;
+  if(S.second) S.second.level = 10;
+  S.rings = []; S.rings2 = []; S.pending = []; S.exp = 0;
+  S.bones = {}; S.bag = {}; S.coins = 0; S.progress = 0;
+  rbFlow = false; roll = null; pending = null;
+  save();
+  switchPage('rebirth');
+  renderAll();
+  $('#rbMsg').className = 'rbdone';
+  $('#rbMsg').textContent = '第 ' + (S.rebirth + 1) + ' 世已开启 · 上限 +' + capPct(S.rebirth) +
+    '% · 擢升 +' + (5 * S.rebirth) + '%';
+}
+function confirmAwaken(){
+  var main, second = null;
+  if(pending.b){
+    var isA = pending.chosen === 'a';
+    main = isA ? pending.a : pending.b;
+    second = isA ? pending.b : pending.a;
+  }else{
+    main = pending.a;
+  }
+  roll = {main:main, second:second};
+  var desc = '先天满魂力 —— 生来便是十级魂师，起跑线上无人可及。';
+  if(second) desc += '<br>双生武魂：'+main.name+' 为主，'+second.name+' 为辅。';
+  $('#innateDesc').innerHTML = desc;
+  show('v-innate');
+}
+function enterWorld(){
+  S = {
+    name: $('#nameInput').value.trim() || '无名',
+    soul: roll.main, second: roll.second, innate: 10,
+    progress: 0, coins: 0, exp: 0, rebirth: 0, auto: true,
+    rings: [], rings2: [], pending: [], bag: {}, bones: {}, lastTs: Date.now(), stage: 1
+  };
+  S.soul.level = 10;
+  if(S.second) S.second.level = 10;
+  save();
+  show('v-game');
+  curPage = 'character';
+  switchPage('character');
+  renderAll();
+}
+
+/* ================= 主壳渲染 ================= */
+function switchPage(p){
+  curPage = p;
+  var pages = document.querySelectorAll('.page');
+  for(var i=0;i<pages.length;i++) pages[i].classList.remove('active');
+  $('#p-'+p).classList.add('active');
+  var btns = $('#nav').children;
+  for(var j=0;j<btns.length;j++){
+    btns[j].classList.toggle('on', btns[j].dataset.p === p);
+  }
+  $('#pages').scrollTop = 0;
+  renderAll();
+}
+function renderRebirth(){
+  var n = S.rebirth || 0;
+  var c = $('#rbCount'); if(c) c.textContent = n + ' 次';
+  var tag = $('#rbBonusTag'); if(tag) tag.textContent = '第 ' + (n + 1) + ' 世';
+  var box = $('#rbBonusList'); if(!box) return;
+  var rows = [
+    ['魂 环 年 限 上 限', '+' + capPct(n) + '%'],
+    ['全 属 性 擢 升', '+' + (5 * n) + '%'],
+    ['当 前 世 代', '第 ' + (n + 1) + ' 世'],
+    ['下 次 转 世', S.soul.level >= 99 ? '已可转世' : '还需达到 99 级']
+  ];
+  box.innerHTML = rows.map(function(r){
+    return '<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>';
+  }).join('');
+}
+function renderAll(){
+  if(!S) return;
+  renderThemes();
+  $('#gName').textContent = S.name;
+  $('#gLv').textContent = '等级 '+S.soul.level+' · 第 '+Math.min(STAGES.length, S.progress+1)+' 关';
+  $('#gCoin').textContent = S.coins.toLocaleString();
+  renderCharacter();
+  renderBag();
+  renderMap();
+  renderSoulring();
+  renderCodex();
+  renderRebirth();
+}
+
+var RANKS = [[9,'魂 士'],[19,'魂 师'],[29,'大魂师'],[39,'魂 尊'],[49,'魂 宗'],
+             [59,'魂 王'],[69,'魂 帝'],[79,'魂 圣'],[89,'魂斗罗'],[94,'封号斗罗'],
+             [98,'超级斗罗'],[99,'极限斗罗']];
+function rankOf(lv){
+  for(var i=0;i<RANKS.length;i++){ if(lv <= RANKS[i][0]) return RANKS[i][1]; }
+  return '极限斗罗';
+}
+var ACOL = {hp:'var(--acc)',atk:'var(--acc)',def:'var(--cool)',spd:'var(--acc)',spi:'var(--soft)'};
+
+function renderCharacter(){
+  var soul = S.soul, t = TIERS[soul.tierIdx], el = EL[soul.el], p = buildPanel(soul);
+  $('#cAvatar').textContent = soul.name.slice(0,1);
+  $('#cAvatar').style.color = el.c;
+  $('#cName2').textContent = S.name || soul.name;
+  $('#cLvChip').textContent = 'Lv.'+soul.level;
+  $('#cTitle').textContent = rankOf(soul.level)+' · '+t.k;
+  $('#cDou').style.display = soul.level >= 90 ? 'inline' : 'none';
+  $('#cSub').textContent = '主修 · '+soul.name+' · '+EL[soul.el].n+'系 · 主属性 '+MAIN_CN[el.main];
+  var sec = $('#cSecond');
+  if(S.second){
+    sec.style.display = 'block';
+    sec.innerHTML = '次修 · <b style="color:'+EL[S.second.el].c+'">'+S.second.name+'</b> <span style="color:var(--mut2)">（'+EL[S.second.el].n+'系 · '+TIERS[S.second.tierIdx].k+'）</span>';
+  }else{ sec.style.display = 'none'; }
+
+  $('#cPower').textContent = fmt(p.base);
+
+  var boneN = 0;
+  if(S.bones) for(var bk in S.bones){ if(S.bones[bk]) boneN++; }
+  var stg = STAGES[Math.min(S.progress||0, STAGES.length-1)];
+  var info = [
+    ['魂 币', S.coins.toLocaleString(), 'var(--gold)'],
+    ['气 血', fmt(p.hp), ACOL.hp],
+    ['修 为', Math.floor(S.exp||0)+' / '+needExp(soul.level), 'var(--cool)'],
+    ['魂 骨', boneN+' / 6', 'var(--cool)'],
+    ['轮 回', '第 '+(1+(S.rebirth||0))+' 世', 'var(--soft)'],
+    ['猎 场', '第 '+((S.progress||0)+1)+' 关 · '+stg.n, 'var(--gold)']
+  ];
+  $('#cInfo').innerHTML = info.map(function(x){
+    return '<div class="ig"><div class="ik">'+x[0]+'</div><div class="iv" style="color:'+x[2]+'">'+x[1]+'</div></div>';
+  }).join('');
+
+  var m = el.main;
+  var five = [
+    ['攻 击','atk',p.atk],
+    ['生 命','hp',p.hp],
+    ['防 御','def',p.def],
+    ['速 度','spd',p.spd],
+    ['精 神','spi',p.spi]
+  ];
+  $('#cStats').innerHTML = five.map(function(x){
+    var star = (x[1] === m) ? ' ◆' : '';
+    return '<div class="stat"><span class="k">'+x[0]+star+'</span><b style="color:'+ACOL[x[1]]+'">'+fmt(x[2])+'</b></div>';
+  }).join('');
+  $('#cExtra').innerHTML =
+    '<div class="stat"><span class="k">暴 击 率</span><b>'+(p.crit*100).toFixed(1)+'%</b></div>'+
+    '<div class="stat"><span class="k">暴 击 伤 害</span><b>'+(p.cdmg*100).toFixed(0)+'%</b></div>'+
+    '<div class="stat"><span class="k">穿 透</span><b>'+(p.pen*100).toFixed(0)+'%</b></div>'+
+    '<div class="stat"><span class="k">元 素</span><b style="color:'+el.c+'">'+el.n+'</b></div>';
+  $('#cMainTag').textContent = '主属性 · '+MAIN_CN[m];
+
+  var capEl = $('#cGate');
+  if(capEl){
+    if(S.soul.level >= 99){
+      capEl.innerHTML = '<span style="color:var(--gold)">已至 99 级 · 极限斗罗</span>';
+    }else{
+      var capped = S.soul.level >= levelCap();
+      capEl.className = 'gateline' + (capped ? ' full' : '');
+      capEl.innerHTML = '升级需 <b>第 '+gateNeedRing()+' 魂环</b>'+(capped ? ' · 已达当前上限' : '');
+    }
+  }
+
+  var passives = p.els.map(function(e){ return EL[e].n+'：'+EL[e].p; }).join('<br>');
+  if(S.second) passives += '<br><span style="color:var(--acc)">双生：两系被动同时生效，品质倍率取均值 +0.3</span>';
+  if(S.rebirth) passives += '<br><span style="color:var(--acc)">轮回：战力 ×'+(1+0.15*S.rebirth).toFixed(2)+'</span>';
+  $('#cPassive').innerHTML = passives;
+
+  renderBones();
+}
+function renderBones(){
+  var html = '', got = 0;
+  BONE_PARTS.forEach(function(bp){
+    var b = S.bones && S.bones[bp.k];
+    if(b){
+      got++;
+      var q = qualOf(b.years);
+      html += '<div class="bone on" style="border-color:'+q.c+'55;color:'+q.c+'">'+
+        '<span style="font-size:9px;opacity:.75">'+bp.n+'</span>'+
+        '<span style="font-size:9px;font-weight:700">'+fmtYears(b.years)+'</span></div>';
+    }else{
+      html += '<div class="bone">'+bp.n+'</div>';
+    }
+  });
+  $('#boneGrid').innerHTML = html;
+  $('#boneCount').textContent = got+'/6';
+}
+
+function skillRows(soul, rings){
+  var list = skillListFor(soul, rings), html = '';
+  for(var i=0;i<9;i++){
+    if(i === 6){ html += '<div class="sk"><span class="no">7</span><span class="nm" style="color:var(--gold)">武魂真身</span><span class="pc">+'+((soul.tierIdx+1)*100)+'% / '+TIERS[soul.tierIdx].tb+'回合</span></div>'; continue; }
+    var sk = list[i];
+    html += '<div class="sk'+(sk.ring?' ring-skill':'')+'">'+
+      (sk.ring?'<span class="dot"></span>':'<span class="dot" style="background:transparent"></span>')+
+      '<span class="no">'+(i+1)+'</span><span class="nm">'+sk.name+'</span>'+
+      '<span class="pc">'+(sk.pct*100).toFixed(0)+'%</span></div>';
+  }
+  return html;
+}
+
+function renderBag(){
+  $('#bagCoin').textContent = S.coins.toLocaleString();
+  var keys = Object.keys(S.bag||{}).filter(function(k){ return S.bag[k] > 0; });
+  $('#bagCount').textContent = keys.length+' 种';
+  var html = '';
+  keys.forEach(function(k){
+    var m = MATS.filter(function(x){ return x.id === k; })[0];
+    if(!m) return;
+    html += '<div class="slot"><div class="ic">'+m.ic+'</div><div class="nm">'+m.n+'</div><div class="qt">'+S.bag[k]+'</div></div>';
+  });
+  if(!keys.length) html = '<div class="empty" style="grid-column:1/-1">暂无材料</div>';
+  $('#bagGrid').innerHTML = html;
+}
+
+function renderMap(){
+  var html = '';
+  $('#mapProgress').textContent = Math.min(S.progress, STAGES.length)+'/'+STAGES.length;
+  STAGES.forEach(function(st, i){
+    var done = i < S.progress;
+    var next = i === S.progress;
+    var locked = i > S.progress;
+    html += '<div class="node '+(done?'done':(next?'next':'locked'))+'" data-i="'+i+'">'+
+      '<div class="idx">'+(i+1)+'</div>'+
+      '<div class="info"><div class="nm">'+st.n+'</div>'+
+      '<div class="meta">'+fmtYears(st.lo)+' ~ '+fmtYears(st.hi)+' · 推荐 '+st.lv+' 级</div></div>'+
+      '<div class="go">'+(done?'已通关':(next?'挑战':'未解锁'))+'</div></div>';
+  });
+  $('#mapList').innerHTML = html;
+  var nodes = document.querySelectorAll('#mapList .node');
+  for(var i=0;i<nodes.length;i++){
+    if(nodes[i].dataset.i === String(S.progress)){
+      nodes[i].onclick = function(){ startBattle(Number(this.dataset.i)); };
+    }
+  }
+}
+
+function renderBestYears(){
+  var isSub = ringTab === 1 && !!S.second;
+  var soul = isSub ? S.second : S.soul;
+  var tag = $('#bestTag'), hint = $('#bestHint');
+  if(tag) tag.textContent = isSub ? '次修' : '主修';
+  if(hint) hint.textContent = isSub
+    ? '超过最佳年限，成功率下降（当前 '+soul.level+' 级上限）'
+    : '超过最佳年限，成功率下降';
+  var g = $('#bestGrid'); if(!g) return;
+  var html = '';
+  for(var i = 0; i < 9; i++){
+    var y = isSub ? subCap(soul.level, i) : slotCap(i);
+    html += '<div class="bestcell'+(y ? '' : ' off')+'"><span class="bi">第'+(i+1)+'环</span>'+
+      '<span class="by">'+(y ? fmtYears(y) : '—')+'</span></div>';
+  }
+  g.innerHTML = html;
+}
+function renderSoulring(){
+  var tabs = $('#ringTabs');
+  tabs.style.display = S.second ? 'flex' : 'none';
+  $('#rTab0').classList.toggle('on', ringTab === 0);
+  $('#rTab1').classList.toggle('on', ringTab === 1);
+  var isSub = ringTab === 1 && S.second;
+  var soul = isSub ? S.second : S.soul;
+  var list = isSub ? S.rings2 : S.rings;
+  $('#slotTitle').textContent = isSub ? '魂 环 槽 · 次修' : '魂 环 槽 · 主修';
+  $('#slotCount').textContent = list.length+'/9';
+  renderBestYears();
+  var html = '';
+  for(var i=0;i<9;i++){
+    var r = list[i], need = slotNeed(i);
+    if(r){
+      var rc = ringColor(r.years);
+      html += '<div class="ring on" data-i="'+i+'" style="--rc:'+rc.c+'">'+
+        '<span class="rg"></span><span class="rr">'+ringSVG(rc.c)+'</span>'+
+        '<span class="yr" style="color:'+rc.t+'">'+fmtYears(r.years)+'</span>'+
+        '<span class="el" style="color:'+EL[r.el].c+'">'+EL[r.el].n+'</span></div>';
+    }else if(soul.level < need){
+      html += '<div class="ring lock"><span class="yr">'+need+'级</span><span class="el">封</span></div>';
+    }else if(isSub && subCap(soul.level, i) <= 0){
+      html += '<div class="ring lock"><span class="yr">—</span><span class="el">无</span></div>';
+    }else{
+      html += '<div class="ring"><span class="yr">'+(i+1)+'</span><span class="el">空</span></div>';
+    }
+  }
+  $('#ringSlots').innerHTML = html;
+  var rn = document.querySelectorAll('#ringSlots .ring.on');
+  for(var k=0;k<rn.length;k++){
+    rn[k].onclick = function(){
+      openEquip(Number(this.dataset.i), ringTab === 1 && !!S.second);
+    };
+  }
+  renderPending();
+}
+
+function renderPending(){
+  var now = Date.now();
+  S.pending = (S.pending||[]).filter(function(r){ return r.expiresAt > now; });
+  $('#pendCount').textContent = S.pending.length+' 个';
+  if(!S.pending.length){
+    $('#pendList').innerHTML = '<div class="empty">暂无待吸收魂环，去猎场猎杀魂兽</div>';
+    return;
+  }
+  var isSub = ringTab === 1 && S.second;
+  var soul = isSub ? S.second : S.soul;
+  var list = isSub ? S.rings2 : S.rings;
+  var idx = list.length;
+  var need = slotNeed(idx);
+  var can = soul.level >= need && idx < ringLimit(soul.level) && idx < 9;
+  var html = '';
+  S.pending.forEach(function(r, i){
+    var q = qualOf(r.years);
+    var left = Math.max(0, Math.ceil((r.expiresAt - now)/1000));
+    var rate = can ? (isSub ? rateSub(soul.level, idx, r.years) : rateMain(idx, r.years)) : 0;
+    html += '<div class="pend" data-i="'+i+'">'+
+      '<div class="pdot" style="border-color:'+q.c+';color:'+q.c+'">'+q.label.slice(0,1)+'</div>'+
+      '<div class="pinfo"><div class="pname" style="color:'+q.c+'">'+fmtYears(r.years)+' · '+EL[r.el].n+'属性</div>'+
+      '<div class="pmeta">'+r.beast+' · '+(can?('第'+(idx+1)+'魂环 · '+rate+'%'):('需 '+need+' 级'))+'</div></div>'+
+      '<div class="ptime'+(left<30?' warn':'')+'">'+left+'s</div></div>';
+  });
+  $('#pendList').innerHTML = html;
+  var nodes = document.querySelectorAll('#pendList .pend');
+  for(var i=0;i<nodes.length;i++){
+    nodes[i].onclick = function(){ openRing(Number(this.dataset.i)); };
+  }
+}
+
+function renderCodex(){
+  var html = '';
+  for(var i=TIERS.length-1;i>=0;i--){
+    var t = TIERS[i];
+    var names = POOL[i].map(function(pk){
+      return '<span style="color:'+EL[pk[1]].c+'">'+pk[0]+'</span>';
+    }).join('、');
+    html += '<div style="margin-bottom:7px;font-size:11px;line-height:1.9">'+
+      '<span style="color:var(--mut);letter-spacing:.1em">'+t.k+' ×'+t.mul.toFixed(2)+'</span><br>'+
+      names+'</div>';
+  }
+  var el = $('#codexList');
+  if(el) el.innerHTML = html;
+}
+
+/* ================= 等级门槛 ================= */
+/* 10 级需第 1 魂环才能到 11，20 级需第 2 魂环，以此类推 */
+function levelCap(){
+  var r = (S && S.rings) ? S.rings.length : 0;
+  return Math.min(99, 10 * (r + 1));
+}
+function gateNeedRing(){
+  var lv = S.soul.level;
+  if(lv < 10) return 1;
+  return Math.floor((lv - 1) / 10) + 1;
+}
+
+function levelUp(){
+  var cap = levelCap();
+  var up = 0;
+  while(S.exp >= needExp(S.soul.level) && S.soul.level < cap && S.soul.level < 99){
+    S.exp -= needExp(S.soul.level);
+    S.soul.level++;
+    if(S.second) S.second.level = S.soul.level;
+    up++;
+  }
+  if(S.exp >= needExp(S.soul.level) && S.soul.level >= cap){
+    S.exp = Math.min(S.exp, needExp(S.soul.level) - 1);
+  }
+  return up;
+}
+
+/* ================= 吸收弹层 ================= */
+var curView = false, curViewIdx = -1;
+
+function openEquip(i, isSub){
+  var list = isSub ? S.rings2 : S.rings;
+  var r = list[i];
+  if(!r) return;
+  curRing = r; curTab = isSub ? 1 : 0; curView = true; curViewIdx = i;
+  $('#rMsg').textContent = ''; $('#rMsg').className = 'rmsg';
+  $('#rTitle').textContent = '魂 环 详 情';
+  $('#btnAbsorbRing').style.display = 'none';
+  $('#btnAbsorbRing').disabled = true;
+  $('#btnDestroyRing').style.display = 'none';
+  $('#btnLater').textContent = '关 闭';
+  var tabs = $('#rTabs');
+  tabs.style.display = S.second ? 'flex' : 'none';
+  $('#tabMain').classList.toggle('on', curTab===0);
+  $('#tabSub').classList.toggle('on', curTab===1);
+  paintRing();
+  $('#ringMask').classList.add('on');
+}
+
+function openRing(i){
+  curRing = S.pending[i];
+  if(!curRing) return;
+  curTab = ringTab; curView = false; curViewIdx = -1;
+  $('#rTitle').textContent = '魂 环 吸 收';
+  $('#btnAbsorbRing').style.display = '';
+  $('#btnAbsorbRing').textContent = '吸 收';
+  $('#btnDestroyRing').style.display = '';
+  $('#btnLater').textContent = '稍 后';
+  $('#rMsg').textContent = '';
+  $('#rMsg').className = 'rmsg';
+  $('#btnAbsorbRing').disabled = false;
+  var tabs = $('#rTabs');
+  tabs.style.display = S.second ? 'flex' : 'none';
+  $('#tabMain').classList.toggle('on', curTab===0);
+  $('#tabSub').classList.toggle('on', curTab===1);
+  paintRing();
+  $('#ringMask').classList.add('on');
+}
+function paintRing(){
+  var r = curRing; if(!r) return;
+  var q = qualOf(r.years), rc = ringColor(r.years);
+  $('#rOrb').style.borderColor = rc.c;
+  $('#rOrb').style.color = rc.t;
+  $('#rOrb').style.boxShadow = '0 0 22px -6px '+rc.c+',inset 0 0 16px -6px '+rc.c;
+  $('#orbRing').innerHTML = ringSVG(rc.c);
+  $('#rYear').textContent = fmtYears(r.years);
+  $('#rEl').textContent = EL[r.el].n;
+  $('#rName').textContent = r.beast+' · '+EL[r.el].n+'属性魂环';
+  $('#rName').style.color = q.c;
+  $('#rQual').textContent = q.label+'魂环';
+
+  var isSub = curTab === 1 && !!S.second;
+  var list = isSub ? S.rings2 : S.rings;
+  var soul = isSub ? S.second : S.soul;
+  var idx = (curView && curViewIdx >= 0) ? curViewIdx : list.length;
+  var need = slotNeed(idx);
+  var cap = isSub ? subCap(soul.level, idx) : slotCap(Math.min(idx,8));
+  var unlocked = curView ? true : (soul.level >= need && idx < ringLimit(soul.level) && idx < 9);
+  var rate = unlocked ? (isSub ? rateSub(soul.level, idx, r.years) : rateMain(idx, r.years)) : 0;
+
+  var sh = SHARES[EL[r.el].main], ep = ringEp(r.years);
+  var b1 = [], b2 = [];
+  if(sh.atk>0) b1.push('攻击 +'+fmt(ep*sh.atk));
+  if(sh.hp>0)  b1.push('生命 +'+fmt(ep*sh.hp*UNIT.hp));
+  if(b1.length === 0){ b1.push('防御 +'+fmt(ep*sh.def*UNIT.def)); }
+  if(sh.def>0) b2.push('防御 +'+fmt(ep*sh.def*UNIT.def));
+  if(sh.spd>0) b2.push('速度 +'+fmt(ep*sh.spd));
+  if(sh.spi>0) b2.push('精神 +'+fmt(ep*sh.spi));
+  b2.push('暴击 +'+(ringCrit(r.years)*100).toFixed(2)+'%');
+  b2.push('暴伤 +'+(ringCdmg(r.years)*100).toFixed(2)+'%');
+
+  var rows = '';
+  rows += '<div class="row"><span>来源魂兽</span><b>'+r.beast+'</b></div>';
+  rows += '<div class="row"><span>年限</span><b>'+r.years.toLocaleString()+' 年</b></div>';
+  rows += '<div class="row"><span>'+(curView?'所在魂环':'吸收位置')+'</span><b>'+((curView||unlocked)?('第 '+(idx+1)+' 魂环'):('需 '+need+' 级'))+'</b></div>';
+  rows += '<div class="row"><span>'+(isSub?'次修必定成功':'必定成功年限')+'</span><b>'+fmtYears(cap)+'</b></div>';
+  var baseName = SKILLS[r.el][Math.min(idx,8)] || ('第'+(idx+1)+'魂技');
+  rows += '<div class="row"><span>魂技 (第'+(idx+1)+'格)</span><b>'+baseName+'</b></div>';
+  if(curView){
+    rows += '<div class="row"><span>当前魂技倍率</span><b>'+(skillPctOf(r.years)*100).toFixed(1)+'%</b></div>';
+  }else{
+    rows += '<div class="row"><span>倍率变化</span><b>'+(PCT[Math.min(idx,8)]*100).toFixed(0)+'% → '+(skillPctOf(r.years)*100).toFixed(1)+'%</b></div>';
+  }
+  rows += '<div class="row"><span>属性加成</span><b>'+b1.join(' / ')+'</b></div>';
+  rows += '<div class="row"><span></span><b>'+b2.join(' / ')+'</b></div>';
+  $('#rRows').innerHTML = rows;
+
+  var rt = $('#rRate'), bar = $('#rRateBar');
+  document.querySelector('#ringMask .rate-label span').textContent = curView ? '状　态' : '吸收成功率';
+  if(curView){
+    rt.textContent = '已吸收'; rt.style.color = '#3c7a63';
+    bar.style.width = '100%'; bar.style.background = '#3c7a63';
+    $('#btnAbsorbRing').disabled = false;
+    return;
+  }
+  if(!unlocked){
+    rt.textContent = '条件不足'; rt.style.color = 'var(--acc)'; bar.style.width = '0%';
+    $('#btnAbsorbRing').disabled = true;
+  }else if(rate >= 100){
+    rt.textContent = '100%（必定成功）'; rt.style.color = '#3c7a63';
+    bar.style.width = '100%'; bar.style.background = '#3c7a63';
+    $('#btnAbsorbRing').disabled = false;
+  }else if(rate <= 0){
+    rt.textContent = '0%（承受不住）'; rt.style.color = 'var(--acc)'; bar.style.width = '0%';
+    $('#btnAbsorbRing').disabled = true;
+  }else{
+    rt.textContent = rate+'%';
+    rt.style.color = rate>=50 ? 'var(--gold)' : 'var(--acc)';
+    bar.style.width = rate+'%';
+    bar.style.background = rate>=50 ? 'var(--gold)' : 'var(--acc)';
+    $('#btnAbsorbRing').disabled = false;
+  }
+}
+function closeRing(){
+  $('#ringMask').classList.remove('on');
+  curRing = null; curView = false; curViewIdx = -1;
+}
+
+/* ================= 战斗 ================= */
+function makeEnemy(stageIdx){
+  var st = STAGES[stageIdx] || STAGES[0];
+  var lv = st.lv;
+  var el = ELKEYS[(stageIdx*5+3) % 9];
+  var hp  = Math.round(420 * Math.pow(1.42, stageIdx));
+  var atk = Math.round(60  * Math.pow(1.34, stageIdx));
+  var def = Math.round(80  * Math.pow(1.30, stageIdx));
+  var years = Math.round((st.lo + Math.random()*(st.hi-st.lo))/10)*10;
+  if(years < 10) years = 10;
+  return {
+    name: ENEMY_NAMES[stageIdx % ENEMY_NAMES.length],
+    el: el, els:[el], level: lv, years: years,
+    hp: hp, maxHp: hp, atk: atk, def: def,
+    spd: Math.round(100*Math.pow(1.12, stageIdx)),
+    spi: 100, base: atk, crit:0.05, cdmg:1.5, pen:0,
+    burn:0, stun:0, isEnemy:true
+  };
+}
+function makePlayer(soul){
+  var p = buildPanel(soul);
+  var sets = [skillListFor(soul, S.rings)];
+  if(soul.second) sets.push(skillListFor(soul.second, S.rings2));
+  return {
+    name: soul.second ? soul.name+'·双生' : soul.name,
+    baseName: soul.name, tierName: TIERS[soul.tierIdx].k,
+    mainCn: MAIN_CN[EL[soul.el].main],
+    el: soul.el, els: p.els, level: soul.level,
+    hp:p.hp, maxHp:p.hp, atk:p.atk, def:p.def, spd:p.spd, spi:p.spi,
+    base:p.base, crit:p.crit, cdmg:p.cdmg, pen:p.pen,
+    burn:0, stun:0, isEnemy:false,
+    body:0, bodyCd:0, bodyUsed:false,
+    tb: TIERS[soul.tierIdx].tb,
+    bodyMul: soul.tierIdx + 2,
+    firstRoundDouble: p.els.indexOf('feng')>=0,
+    skillSets: sets
+  };
+}
+function log(txt, cls){
+  var el = $('#battleLog');
+  var d = document.createElement('div');
+  d.className = cls || '';
+  d.innerHTML = txt;
+  el.appendChild(d);
+  el.scrollTop = el.scrollHeight;
+}
+function floatText(side, txt, color){
+  var host = side==='enemy' ? $('#u-enemy') : $('#u-me');
+  var s = document.createElement('div');
+  s.className = 'float';
+  s.textContent = txt;
+  s.style.color = color;
+  host.appendChild(s);
+  setTimeout(function(){ s.remove(); }, 820);
+}
+function renderBattle(){
+  if(!B) return;
+  var me = B.me, enemy = B.enemy;
+  var cb = $('#cmdBar');
+  if(cb) cb.classList.toggle('auto', !!B.auto);
+  var ab = $('#btnAuto');
+  if(ab){
+    ab.textContent = B.auto ? '自 动' : '手 动';
+    ab.classList.toggle('on', !!B.auto);
+    ab.classList.toggle('off', !B.auto);
+  }
+  $('#btRound').textContent = '第 '+B.round+' 回合';
+  $('#btStage').textContent = B.stageName;
+
+  var q = qualOf(enemy.years||0), ec = EL[enemy.el].c;
+  var ef = $('#eFace');
+  ef.textContent = enemy.name.slice(0,1);
+  ef.style.color = q.c; ef.style.borderColor = q.c;
+  ef.style.background = 'linear-gradient(135deg,rgba(0,0,0,0),rgba(0,0,0,.06))';
+  ef.style.boxShadow = '0 0 14px '+q.c+'66,inset 0 0 12px '+q.c+'22';
+  $('#eName').textContent = enemy.name;
+  $('#eQual').textContent = q.label+'魂兽 · '+fmtYears(enemy.years||0)+'年';
+  $('#eQual').style.color = q.c;
+  $('#eElT').innerHTML = '<span style="color:'+ec+'">属性 · '+EL[enemy.el].n+'</span> · Lv.'+enemy.level;
+  $('#eHp').textContent = fmt(Math.max(0,enemy.hp))+' / '+fmt(enemy.maxHp);
+  $('#eHpBar').style.width = Math.max(0, enemy.hp/enemy.maxHp*100)+'%';
+
+  var mc = EL[me.el].c;
+  var mf = $('#mFace');
+  mf.textContent = (me.baseName||me.name).slice(0,1);
+  mf.style.color = mc; mf.style.borderColor = mc;
+  mf.style.background = 'linear-gradient(135deg,rgba(0,0,0,0),rgba(0,0,0,.06))';
+  mf.style.boxShadow = '0 0 14px '+mc+'66,inset 0 0 12px '+mc+'22';
+  $('#mName').textContent = me.name;
+  $('#mQual').textContent = me.tierName+' · Lv.'+me.level;
+  $('#mQual').style.color = mc;
+  $('#mElT').innerHTML = '<span style="color:'+mc+'">'+EL[me.el].n+'系 · 主属性 '+me.mainCn+'</span>';
+  $('#mRings').innerHTML = (function(){
+    var out = '';
+    for(var i=0;i<9;i++){
+      var r = B.rings && B.rings[i];
+      out += r ? '<i style="background:'+ringColor(r.years).c+';color:'+ringColor(r.years).t+'"></i>'
+               : '<i class="off"></i>';
+    }
+    return out;
+  })();
+  $('#mHp').textContent = fmt(Math.max(0,me.hp))+' / '+fmt(me.maxHp);
+  $('#mHpBar').style.width = Math.max(0, me.hp/me.maxHp*100)+'%';
+  var es = [];
+  if(enemy.burn>0) es.push('<span class="st">灼烧 '+enemy.burn+'</span>');
+  if(enemy.stun>0) es.push('<span class="st">眩晕</span>');
+  $('#eStatus').innerHTML = es.join('');
+  var ms = [];
+  if(me.burn>0) ms.push('<span class="st">灼烧 '+me.burn+'</span>');
+  if(me.stun>0) ms.push('<span class="st">眩晕</span>');
+  if(me.body>0) ms.push('<span class="st" style="background:rgba(168,128,47,.14);color:var(--gold);border-color:rgba(168,128,47,.4)">真身 '+me.body+'</span>');
+  $('#mStatus').innerHTML = ms.join('');
+}
+function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+/* ---- 手动指令：技能栏 ---- */
+var pickResolver = null, cmdSkills = [];
+
+function collectSkills(me){
+  var out = [];
+  (me.skillSets||[]).forEach(function(set, si){
+    for(var i=0;i<set.length;i++){
+      var sk = set[i];
+      if(i === 6){
+        if(si === 0) out.push({slot:i, set:si, body:true, name:'武魂真身'});
+        continue;
+      }
+      out.push({slot:i, set:si, name:sk.name, pct:sk.pct});
+    }
+  });
+  return out;
+}
+function renderCmd(me, foe){
+  var bodyActive = (me.body||0) > 0, bodyCd = (me.bodyCd||0) > 0;
+  var bodyOk = !bodyActive && !bodyCd;
+  cmdSkills = collectSkills(me);
+  var html = '';
+  cmdSkills.forEach(function(sk, n){
+    if(sk.body){
+      var sub = bodyActive ? ('剩余 '+me.body+' 回合') : (bodyCd ? ('冷却 '+me.bodyCd+' 回合') : ('全属性 +'+(((me.bodyMul||3)-1)*100)+'%'));
+      html += '<button data-k="b" data-nm="武魂真身" class="bd"'+(!bodyOk?' disabled':'')+'>'+
+        '<span class="lbl">第7魂技</span>'+
+        '<span class="nm2">武魂真身</span>'+
+        '<span class="pc">'+sub+'</span></button>';
+      return;
+    }
+    var pre = '';
+    if((me.skillSets||[]).length > 1) pre = (sk.set === 0 ? '主·' : '副·');
+    html += '<button data-k="'+n+'" data-nm="'+sk.name+'">'+
+      '<span class="lbl">'+pre+'第'+(sk.slot+1)+'魂技</span>'+
+      '<span class="nm2">'+sk.name+'</span>'+
+      '<span class="pc">'+Math.round(sk.pct*100)+'%</span></button>';
+  });
+  html += '<button data-k="a" data-nm="普攻" class="ba"><span class="nm2">普 攻</span>'+
+    '<span class="pc">100%</span></button>';
+  var bar = $('#cmdBar');
+  bar.innerHTML = html;
+  var btns = bar.querySelectorAll('button');
+  for(var i=0;i<btns.length;i++){
+    if(btns[i].disabled) continue;
+    btns[i].onclick = function(){ doPick(this.dataset.k); };
+  }
+}
+function waitPick(){
+  renderCmd(B.me, B.enemy);
+  return new Promise(function(res){ pickResolver = res; });
+}
+function doPick(k){
+  var r = pickResolver;
+  if(!r) return;
+  pickResolver = null;
+  var btns = $('#cmdBar').querySelectorAll('button');
+  for(var i=0;i<btns.length;i++) btns[i].disabled = true;
+  if(k === 'a'){ r({name:'普攻', pct:1.0}); return; }
+  if(k === 'b'){ r({type:'body'}); return; }
+  var sk = cmdSkills[Number(k)];
+  if(!sk){ r({name:'普攻', pct:1.0}); return; }
+  r({name: sk.name, pct: sk.pct});
+}
+function clearCmd(){ pickResolver = null; $('#cmdBar').innerHTML = ''; }
+function flashCmd(name){
+  var bar = $('#cmdBar'); if(!bar) return;
+  var btns = bar.querySelectorAll('button');
+  for(var i=0;i<btns.length;i++){
+    var t = btns[i].dataset.nm || '';
+    if(t === name){
+      btns[i].classList.add('flash');
+      (function(b){ setTimeout(function(){ b.classList.remove('flash'); }, 620); })(btns[i]);
+      break;
+    }
+  }
+}
+function pickSkill(me, enemy){
+  var best = {name:'普攻', pct:1.0, dmg:-1};
+  var sets = me.skillSets || [];
+  sets.forEach(function(skills){
+    for(var i=0;i<skills.length;i++){
+      var sk = skills[i];
+      if(!sk) continue;
+      var res = calcDamage(me, enemy, sk.pct);
+      if(res.v > best.dmg) best = {name:sk.name, pct:sk.pct, dmg:res.v};
+    }
+  });
+  return best;
+}
+function applyBurnTick(unit, owner){
+  if(unit.burn <= 0) return;
+  var dmg = Math.max(1, Math.round(owner.atk*0.05*unit.burn));
+  unit.hp -= dmg;
+  floatText(unit.isEnemy ? 'enemy' : 'me', '-'+fmt(dmg), '#b0432a');
+  log('<span class="bad">'+unit.name+'</span> 受到灼烧 '+fmt(dmg)+' 伤害');
+  unit.burn--;
+}
+async function act(me, foe){
+  if(me.stun > 0){
+    me.stun--;
+    log('<span class="bad">'+me.name+'</span> 眩晕中，无法行动', 'bad');
+    renderBattle();
+    await sleep(420/B.speed);
+    return;
+  }
+  if(!me.isEnemy){
+    if(me.body > 0){
+      me.body--;
+      if(me.body === 0){ me.bodyCd = 3; log('<span class="hl">'+me.name+'</span> 武魂真身结束，进入 3 回合冷却', 'hl'); }
+    }else if(me.bodyCd > 0){
+      me.bodyCd--;
+    }else if(B.auto && (me.hp/me.maxHp < 0.55 || B.round >= 3)){
+      me.body = me.tb;
+      log('<span class="hl">★ 武魂真身 · 开启！全属性 +'+((me.bodyMul-1)*100)+'%，持续 '+me.tb+' 回合</span>', 'hl');
+      renderBattle(); renderCmd(me, foe); flashCmd('武魂真身');
+      await sleep(620/B.speed);
+      return;
+    }
+  }
+  var pick;
+  if(!me.isEnemy && !B.auto){
+    pick = await waitPick();
+    if(pick && pick.type === 'body'){
+      me.body = me.tb;
+      log('<span class="hl">★ 武魂真身 · 开启！全属性 +'+((me.bodyMul-1)*100)+'%，持续 '+me.tb+' 回合</span>', 'hl');
+      renderBattle(); renderCmd(me, foe); flashCmd('武魂真身');
+      await sleep(620/B.speed);
+      return;
+    }
+  }else{
+    pick = pickSkill(me, foe);
+    if(!me.isEnemy){
+      renderCmd(me, foe);
+      flashCmd(pick.name);
+      await sleep(180/B.speed);
+    }
+  }
+  var bm = (me.body > 0) ? (me.bodyMul || 3) : 1;
+  var ob = me.base, oa = me.atk, os = me.spi;
+  if(bm > 1){ me.base = ob*bm; me.atk = oa*bm; me.spi = os*bm; }
+  var res = calcDamage(me, foe, pick.pct);
+  if(bm > 1){ me.base = ob; me.atk = oa; me.spi = os; }
+
+  foe.hp -= res.v;
+  floatText(foe.isEnemy ? 'enemy' : 'me', (res.crit?'暴击 ':'')+'-'+fmt(res.v), res.crit ? 'var(--acc)' : 'var(--ink)');
+  var nm = me.isEnemy ? me.name : '<span class="hl">'+me.name+'</span>';
+  log(nm+' 施展 <b>'+pick.name+'</b>，造成 <b>'+fmt(res.v)+'</b> 伤害'+(res.crit?' <span class="hl">暴击</span>':''), '');
+  renderBattle();
+  await sleep((res.crit?520:380)/B.speed);
+  if(foe.hp <= 0) return;
+  if(me.els.indexOf('huo')>=0 && Math.random() < 0.5){
+    foe.burn = Math.min(3, foe.burn+1);
+    log('<span class="hl">灼烧</span> 叠加至 '+foe.burn+' 层');
+  }
+  if(!me.isEnemy && me.els.indexOf('lei')>=0 && Math.random() < 0.25 && (foe.stun||0) === 0){
+    foe.stun = 1;
+    log('<span class="hl">'+foe.name+'</span> 被雷击眩晕', 'hl');
+  }
+  renderBattle();
+}
+async function endBattle(win){
+  var b = B;
+  if(b.over) return;
+  b.over = true;
+  clearCmd();
+  await sleep(520/b.speed);
+
+  var banner = document.createElement('div');
+  banner.className = 'banner ' + (win?'win':'lose');
+  banner.textContent = win ? '战 斗 胜 利' : '战 斗 失 败';
+  $('#battleLog').appendChild(banner);
+
+  if(win){
+    var st = STAGES[b.stageIdx];
+    var years = Math.round(st.lo + Math.random()*(st.hi-st.lo));
+    var ring = {
+      id:'r'+Date.now()+Math.floor(Math.random()*1000),
+      years:years, el:ELKEYS[Math.floor(Math.random()*9)],
+      beast:b.enemy.name, expiresAt:Date.now()+180000
+    };
+    S.pending = (S.pending||[]).concat([ring]).slice(-20);
+    log('<span class="hl">✦ 掉落魂环：'+fmtYears(years)+' · '+EL[ring.el].n+'属性</span>', 'hl');
+
+    var coin = Math.round(20*Math.pow(1.35, b.stageIdx));
+    S.coins += coin;
+    var matCount = 1 + Math.floor(Math.random()*3);
+    var got = [];
+    for(var i=0;i<matCount;i++){
+      var m = MATS[Math.floor(Math.random()*MATS.length)];
+      S.bag[m.id] = (S.bag[m.id]||0)+1;
+      got.push(m.n);
+    }
+    /* 魂骨掉落：18%，部位随机，年限 20%~80% 的猎场上限 */
+    if(Math.random() < 0.18){
+      var bp = BONE_PARTS[Math.floor(Math.random()*BONE_PARTS.length)];
+      var byears = Math.round(st.hi * (0.2 + Math.random()*0.6));
+      var old = S.bones[bp.k];
+      if(!old || byears > old.years){
+        S.bones[bp.k] = {
+          years: byears, el: ELKEYS[Math.floor(Math.random()*9)],
+          ep: Math.round(byears*0.35),
+          critRate: byears*2.4e-6, critDmg: byears*5.2e-6
+        };
+        log('<span class="hl">✦ 获得魂骨：'+fmtYears(byears)+' · '+bp.n+'</span>'+(old?'（替换了旧魂骨）':''), 'hl');
+      }else{
+        log('掉落 '+fmtYears(byears)+' · '+bp.n+'（低于已装备，未替换）', '');
+      }
+    }
+
+    S.exp += 60 + b.stageIdx*30;
+    var ups = levelUp();
+    if(ups > 0){
+      log('<span class="hl">✦ 魂力提升至 '+S.soul.level+' 级</span>', 'hl');
+    }else if(S.soul.level >= levelCap() && S.soul.level < 99){
+      log('升级需 <b>第 '+gateNeedRing()+' 魂环</b>', '');
+    }
+    if(b.stageIdx === S.progress && S.progress < STAGES.length) S.progress++;
+    log('获得 <b>'+coin+'</b> 金魂币 · '+got.join('、'), '');
+    S.lastTs = Date.now();
+    save();
+    renderAll();
+  }
+
+  await sleep(900/b.speed);
+  var btn = document.createElement('button');
+  btn.className = 'btn';
+  btn.style.marginTop = '10px';
+  btn.textContent = win ? '继 续' : '返 回';
+  btn.onclick = function(){
+    B = null;
+    show('v-game');
+    switchPage(curPage);
+  };
+  $('#battleLog').appendChild(btn);
+  $('#battleLog').scrollTop = $('#battleLog').scrollHeight;
+}
+async function battleLoop(){
+  var b = B;
+  while(!b.over){
+    b.round++;
+    var meFirst = b.me.spd >= b.enemy.spd;
+    var acts;
+    if(meFirst && b.me.firstRoundDouble && b.round === 1){
+      acts = [[b.me,b.enemy],[b.me,b.enemy],[b.enemy,b.me]];
+    }else if(meFirst){
+      acts = [[b.me,b.enemy],[b.enemy,b.me]];
+    }else{
+      acts = [[b.enemy,b.me],[b.me,b.enemy]];
+    }
+    for(var k=0;k<acts.length;k++){
+      var a = acts[k][0], d = acts[k][1];
+      if(b.over) break;
+      if(a.hp <= 0) continue;
+      await act(a, d);
+      if(d.hp <= 0){ await endBattle(true); return; }
+      if(a.hp <= 0){ await endBattle(false); return; }
+    }
+    if(b.enemy.burn > 0) applyBurnTick(b.enemy, b.me);
+    if(b.me.burn > 0) applyBurnTick(b.me, b.enemy);
+    if(b.enemy.hp <= 0){ renderBattle(); await endBattle(true); return; }
+    if(b.me.hp <= 0){ renderBattle(); await endBattle(false); return; }
+    if(b.me.els.indexOf('mu')>=0){
+      var heal = Math.round(b.me.maxHp*0.05);
+      b.me.hp = Math.min(b.me.maxHp, b.me.hp+heal);
+    }
+    renderBattle();
+    await sleep(300/b.speed);
+    if(b.round > 60){ log('战斗超时', 'bad'); await endBattle(false); return; }
+  }
+}
+function startBattle(stageIdx){
+  var me = makePlayer(S.soul);
+  var enemy = makeEnemy(stageIdx);
+  B = {me:me, enemy:enemy, round:0, over:false, speed:1,
+       auto: (typeof S.auto === 'boolean' ? S.auto : true),
+       stageIdx:stageIdx, stageName:STAGES[stageIdx].n,
+       rings: (S.rings||[]).slice()};
+  clearCmd();
+  $('#battleLog').innerHTML = '';
+  show('v-battle');
+  renderBattle();
+  renderCmd(me, enemy);
+  log('遭遇 <span class="bad">'+enemy.name+'</span> · '+qualOf(enemy.years||0).label+'魂兽 · '+EL[enemy.el].n+'属性', 'bad');
+  battleLoop();
+}
+
+/* ================= 通用确认弹层 ================= */
+var askCb = null;
+function askConfirm(title, body, okText, cb){
+  askCb = cb;
+  $('#askTitle').textContent = title || '提 示';
+  $('#askBody').innerHTML = (body || '').replace(/\n/g, '<br>');
+  $('#askYes').textContent = okText || '确 定';
+  $('#askMask').classList.add('on');
+}
+function closeAsk(){ $('#askMask').classList.remove('on'); askCb = null; }
+$('#askNo').onclick = closeAsk;
+$('#askYes').onclick = function(){
+  var cb = askCb; closeAsk();
+  if(cb) cb();
+};
+$('#askMask').onclick = function(e){ if(e.target === this) closeAsk(); };
+
+/* ================= 事件绑定 ================= */
+$('#btnNew').onclick = function(){
+  var go = function(){
+    show('v-name');
+    setTimeout(function(){ $('#nameInput').focus(); }, 200);
+  };
+  if(S){ askConfirm('开 始 新 游 戏', '当前存档会被覆盖，无法找回。', '覆 盖 存 档', go); return; }
+  go();
+};
+$('#btnContinue').onclick = function(){
+  show('v-game');
+  switchPage(curPage || 'character');
+};
+$('#nameInput').addEventListener('input', function(e){
+  $('#btnName').disabled = e.target.value.trim().length === 0;
+});
+$('#nameInput').addEventListener('keydown', function(e){
+  if(e.key === 'Enter' && !$('#btnName').disabled) $('#btnName').click();
+});
+$('#btnName').onclick = function(){
+  if(!$('#nameInput').value.trim()) return;
+  pending = null;
+  renderAwaken();
+  show('v-awaken');
+};
+$('#btnAwaken').onclick = doAwaken;
+$('#btnReroll').onclick = function(){ if(pending) doAwaken(); };
+$('#btnEnter').onclick = enterWorld;
+
+$('#nav').onclick = function(e){
+  var b = e.target.closest('button');
+  if(!b) return;
+  switchPage(b.dataset.p);
+};
+
+$('#ringTabs').onclick = function(e){
+  var b = e.target.closest('button');
+  if(!b) return;
+  ringTab = Number(b.dataset.t);
+  renderSoulring();
+};
+
+$('#rTabs').onclick = function(e){
+  var b = e.target.closest('button');
+  if(!b) return;
+  curTab = Number(b.dataset.t);
+  $('#tabMain').classList.toggle('on', curTab===0);
+  $('#tabSub').classList.toggle('on', curTab===1);
+  $('#rMsg').textContent = '';
+  paintRing();
+};
+$('#btnLater').onclick = function(){ closeRing(); };
+$('#btnDestroyRing').onclick = function(){
+  if(!curRing) return;
+  var id = curRing.id;
+  S.pending = S.pending.filter(function(r){ return r.id !== id; });
+  save(); closeRing(); renderSoulring();
+};
+$('#btnAbsorbRing').onclick = function(){
+  if(!curRing) return;
+  if(curView) return;   /* 魂环一旦吸收不可拆卸 */
+  var r = curRing;
+  var isSub = curTab === 1 && !!S.second;
+  var list = isSub ? S.rings2 : S.rings;
+  var soul = isSub ? S.second : S.soul;
+  var idx = list.length;
+  var rate = isSub ? rateSub(soul.level, idx, r.years) : rateMain(idx, r.years);
+
+  $('#btnAbsorbRing').disabled = true;
+  $('#rMsg').textContent = '正在吸收魂环……';
+  $('#rMsg').className = 'rmsg';
+
+  setTimeout(function(){
+    var ok = Math.random()*100 <= rate;
+    if(ok){
+      list.push({
+        years:r.years, el:r.el, beast:r.beast,
+        ep:ringEp(r.years), critRate:ringCrit(r.years), critDmg:ringCdmg(r.years)
+      });
+      S.pending = S.pending.filter(function(x){ return x.id !== r.id; });
+      save();
+      $('#rMsg').textContent = '吸收成功 —— 第 '+(idx+1)+' 魂环已成';
+      $('#rMsg').className = 'rmsg ok';
+      setTimeout(function(){ closeRing(); renderAll(); }, 1100);
+    }else{
+      S.pending = S.pending.filter(function(x){ return x.id !== r.id; });
+      var extra = '';
+      if(!isSub && S.soul.level < 90){
+        S.soul.level = Math.max(1, S.soul.level-1);
+        extra = '，魂力反噬，等级 -1';
+      }
+      save();
+      $('#rMsg').textContent = '吸收失败，魂环损毁'+extra;
+      $('#rMsg').className = 'rmsg bad';
+      setTimeout(function(){ closeRing(); renderAll(); }, 1400);
+    }
+  }, 900);
+};
+
+var rbPick = 'keep';
+function setRbPick(k){
+  rbPick = k;
+  $('#rbKeep').classList.toggle('on', k === 'keep');
+  $('#rbRoll').classList.toggle('on', k === 'reroll');
+  $('#rbTip').textContent = k === 'keep'
+    ? '转世后保留武魂，其余全部清零'
+    : '转世后重新觉醒武魂（随机），其余全部清零';
+}
+$('#rbKeep').onclick = function(){ setRbPick('keep'); };
+$('#rbRoll').onclick = function(){ setRbPick('reroll'); };
+
+$('#btnRebirth').onclick = function(){
+  if(S.soul.level < 99){
+    $('#rbMsg').className = 'rbdone bad';
+    $('#rbMsg').textContent = '尚未达到 99 级 · 当前 ' + S.soul.level + ' 级';
+    return;
+  }
+  if(rbPick === 'reroll'){ openAwMask(); return; }
+  openRbMask();
+};
+
+/* ---- 继承武魂：直接确认 ---- */
+function openRbMask(){
+  var nm = ($('#rbName').value || '').trim();
+  var n = S.rebirth || 0;
+  $('#rbGen').textContent = '第 ' + (n + 1) + ' 世 → 第 ' + (n + 2) + ' 世';
+  var rows = [
+    ['等 级', '99 级 → 10 级'],
+    ['武 魂', '继承 · ' + S.soul.name],
+    ['新 名', nm || S.name],
+    ['清 空', '魂环 · 魂骨 · 背包 · 魂币<br>修为 · 猎场进度'],
+    ['年 限 上 限', '+' + capPct(n + 1) + '%'],
+    ['全 属 性 擢 升', '+' + (5 * (n + 1)) + '%']
+  ];
+  $('#rbMaskRows').innerHTML = rows.map(function(r){
+    return '<div class="row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>';
+  }).join('');
+  $('#rbMsg').className = 'rbdone'; $('#rbMsg').textContent = '';
+  $('#rbMask').classList.add('on');
+}
+function closeRbMask(){ $('#rbMask').classList.remove('on'); }
+$('#rbCancel').onclick = closeRbMask;
+$('#rbMask').onclick = function(e){ if(e.target === this) closeRbMask(); };
+$('#rbOk').onclick = function(){
+  var nm = ($('#rbName').value || '').trim();
+  $('#rbName').value = ''; setRbPick('keep');
+  closeRbMask();
+  finishRebirth(S.soul, S.second, nm);
+};
+
+/* ---- 重新觉醒：先觉醒，再决定是否重修 ---- */
+var rbAw = {a:null, b:null, chosen:null}, rbAwNm = '';
+function openAwMask(){
+  rbAwNm = ($('#rbName').value || '').trim();
+  rbAw = {a:null, b:null, chosen:null};
+  var n = S.rebirth || 0;
+  $('#rbAwGen').textContent = '第 ' + (n + 1) + ' 世 → 第 ' + (n + 2) + ' 世';
+  renderRbAw();
+  $('#rbAwMask').classList.add('on');
+}
+function closeAwMask(){
+  $('#rbAwMask').classList.remove('on');
+  rbAw = {a:null, b:null, chosen:null};
+}
+$('#rbAwCancel').onclick = closeAwMask;
+$('#rbAwMask').onclick = function(e){ if(e.target === this) closeAwMask(); };
+function rollRbAw(){
+  var a = awakenOne();
+  rbAw = {a:a, b:null, chosen:null};
+  if(Math.random() < 0.06){
+    var b = awakenOne(), guard = 0;
+    while(b.name === a.name && guard++ < 10) b = awakenOne();
+    rbAw.b = b;
+  }
+  renderRbAw();
+}
+$('#rbAwRoll').onclick = rollRbAw;
+function renderRbAw(){
+  var box = $('#rbAwCards');
+  $('#rbAwOk').disabled = true;
+  if(!rbAw.a){
+    box.innerHTML = '<div class="card" style="text-align:center;color:var(--mut2);font-size:13px;padding:26px 14px">尚未觉醒</div>';
+    $('#rbAwHint').textContent = '先觉醒武魂，满意后再决定是否重修';
+    $('#rbAwRoll').textContent = '觉 醒';
+    return;
+  }
+  var list = [['a', rbAw.a]];
+  if(rbAw.b) list.push(['b', rbAw.b]);
+  box.innerHTML = '';
+  list.forEach(function(it){
+    var d = document.createElement('div');
+    d.className = 'card';
+    d.innerHTML = soulCardHTML(it[1]);
+    if(rbAw.b){
+      d.classList.add('pick');
+      if(rbAw.chosen === it[0]) d.classList.add('sel');
+      d.onclick = function(){ rbAw.chosen = it[0]; renderRbAw(); };
+    }
+    box.appendChild(d);
+  });
+  $('#rbAwRoll').textContent = '重新觉醒';
+  $('#rbAwHint').textContent = rbAw.b && !rbAw.chosen
+    ? '双生武魂 —— 点击选择主武魂'
+    : (rbAw.b ? '另一武魂自动成为副武魂 · 满意即可重修' : '满意即可重修，不满意继续觉醒');
+  $('#rbAwOk').disabled = !!(rbAw.b && !rbAw.chosen);
+}
+$('#rbAwOk').onclick = function(){
+  var main, second = null;
+  if(rbAw.b){
+    var isA = rbAw.chosen === 'a';
+    main = isA ? rbAw.a : rbAw.b;
+    second = isA ? rbAw.b : rbAw.a;
+  }else{
+    main = rbAw.a;
+  }
+  if(!main) return;
+  var nm = rbAwNm;
+  closeAwMask();
+  $('#rbName').value = ''; setRbPick('keep');
+  finishRebirth(main, second, nm);
+};
+$('#btnReset2').onclick = function(){
+  askConfirm('重 新 开 始', '放弃这一世的一切，从零再来。\n存档将被彻底删除。', '确 认 放 弃', function(){
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    S = null; pending = null; roll = null; B = null;
+    $('#nameInput').value = '';
+    $('#btnName').disabled = true;
+    show('v-title');
+    checkContinue();
+  });
+};
+
+$('#btnAuto').onclick = function(){
+  if(!B) return;
+  B.auto = !B.auto;
+  if(S){ S.auto = B.auto; save(); }
+  if(B.auto && pickResolver){
+    var r = pickResolver; pickResolver = null;
+    $('#cmdBar').innerHTML = '';
+    r(pickSkill(B.me, B.enemy));
+  }
+  renderBattle();
+};
+
+$('#speedbar').onclick = function(e){
+  var t = e.target.closest('button');
+  if(!t) return;
+  var sp = Number(t.dataset.s);
+  if(B) B.speed = sp;
+  Array.prototype.forEach.call($('#speedbar').children, function(b){
+    b.classList.toggle('on', b === t);
+  });
+};
+
+function checkContinue(){ $('#btnContinue').style.display = S ? 'block' : 'none'; }
+
+/* ================= 定时器 ================= */
+setInterval(function(){
+  if(!S) return;
+  if(curPage === 'soulring'){
+    var now = Date.now();
+    var before = (S.pending||[]).length;
+    S.pending = (S.pending||[]).filter(function(r){ return r.expiresAt > now; });
+    if(before !== S.pending.length) renderSoulring();
+    else if(S.pending.length){
+      var nodes = document.querySelectorAll('#pendList .ptime');
+      for(var i=0;i<nodes.length && i<S.pending.length;i++){
+        var left = Math.max(0, Math.ceil((S.pending[i].expiresAt-now)/1000));
+        nodes[i].textContent = left+'s';
+        nodes[i].className = 'ptime'+(left<30?' warn':'');
+      }
+    }
+  }
+}, 1000);
+
+setInterval(function(){
+  if(!S) return;
+  S.lastTs = Date.now();
+  save();
+}, 15000);
+
+/* ================= 启动 ================= */
+(function init(){
+  applyTheme(curTheme());
+  S = load();
+  if(S){
+    S.rings = S.rings||[]; S.rings2 = S.rings2||[]; S.pending = S.pending||[];
+    [S.rings, S.rings2, S.pending].forEach(function(a){
+      a.forEach(function(r){
+        if(!r) return;
+        if(!r.el) r.el = (S.soul && S.soul.el) || 'jin';
+        if(!(typeof r.ep === 'number') || !isFinite(r.ep)) r.ep = ringEp(r.years);
+        if(!(typeof r.critRate === 'number') || !isFinite(r.critRate)) r.critRate = ringCrit(r.years);
+        if(!(typeof r.critDmg === 'number') || !isFinite(r.critDmg)) r.critDmg = ringCdmg(r.years);
+      });
+    });
+    S.bag = S.bag||{}; S.bones = S.bones||{}; S.rebirth = S.rebirth||0; S.coins = S.coins||0; S.exp = S.exp||0;
+    S.progress = S.progress||0;
+    if(typeof S.auto !== 'boolean') S.auto = true;
+  }
+  if(S && /[?&]rings=demo/.test(location.search)){
+    var demoY = [60,600,1200,5000,30000,80000,100000,500000,1000000];
+    var demoE = ['jin','mu','shui','huo','tu','feng','lei','guang','an'];
+    S.rings = demoY.map(function(y,i){ return {years:y, el:demoE[i], ep:ringEp(y)}; });
+    if(S.second) S.rings2 = demoY.slice().reverse().map(function(y,i){ return {years:y, el:demoE[(i+4)%9], ep:ringEp(y)}; });
+    save();
+    try{ history.replaceState(null,'',location.pathname); }catch(e){}
+  }
+  if(S && /[?&]max=1/.test(location.search)){
+    var dE = ['jin','mu','shui','huo','tu','feng','lei','guang','an'];
+    function mkRing(y, elKey){
+      return {years:y, el:elKey, ep:ringEp(y),
+              critRate:ringCrit(y), critDmg:ringCdmg(y)};
+    }
+    S.soul.level = 99;
+    if(S.second) S.second.level = 99;
+    S.rings = [];
+    for(var i = 0; i < 9; i++) S.rings.push(mkRing(slotCap(i), dE[i]));
+    if(S.second){
+      S.rings2 = [];
+      for(var k = 0; k < 9; k++) S.rings2.push(mkRing(slotCap(k), dE[(k + 4) % 9]));
+    }
+    S.bones = {};
+    BONE_PARTS.forEach(function(bp){
+      var by = 30000;
+      S.bones[bp.k] = {years:by, el:'tu', ep:Math.round(by*0.35),
+        critRate:by*2.4e-6, critDmg:by*5.2e-6, name:bp.n};
+    });
+    S.coins = 50000; S.exp = 0; S.pending = [];
+    save();
+    try{ history.replaceState(null,'',location.pathname); }catch(e){}
+  }
+  checkContinue();
+  show('v-title');
+})();
+</script>
+</body>
+</html>
