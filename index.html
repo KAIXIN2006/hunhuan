@@ -788,6 +788,8 @@ var TIERS = [
   {k:'传说',   mul:3.10, w:2.2, tb:6},
   {k:'神级',   mul:4.00, w:0.6, tb:7}
 ];
+var QUAL_COL = ['#8a8a8a','#6b7a86','#3f7f4f','#2f6f9e','#6a4f9e','#a35a2a','#b0332f','#9a7418','#c8912a'];
+function qcol(ti){ return QUAL_COL[ti] || 'var(--ink)'; }
 var POOL = [
   [['蓝银草','mu'],['生锈镰刀','jin'],['锄头','tu']],
   [['铁锤','jin'],['青藤','mu'],['溪流','shui'],['火折子','huo'],['风铃','feng']],
@@ -1205,7 +1207,7 @@ function renderCus(){
       var badge = idx === 0 ? '<small style="color:var(--gold)">主</small>'
         : (idx === 1 ? '<small style="color:var(--cool)">副</small>' : '');
       html += '<button class="cusbtn'+(on ? ' on' : '')+'" data-ti="'+ti+'" data-i="'+i+
-        '" style="color:'+EL[pk[1]].c+'">'+pk[0]+badge+'</button>';
+        '" style="color:'+qcol(ti)+'">'+pk[0]+badge+'</button>';
     });
     html += '</div>';
   }
@@ -1293,10 +1295,12 @@ function needExp(level){ return Math.round(180*level); }
 /* ================= 开局流程 ================= */
 function soulCardHTML(soul){
   var t = TIERS[soul.tierIdx], el = EL[soul.el];
-  return '<div class="soul-name" style="color:'+el.c+'">'+soul.name+'</div>'+
+  var qc = qcol(soul.tierIdx);
+  var glow = soul.tierIdx >= 8 ? ' text-shadow:0 0 10px rgba(212,160,40,.55)' : '';
+  return '<div class="soul-name" style="color:'+qc+';'+glow+'">'+soul.name+'</div>'+
     '<div class="soul-meta">'+
       '<span class="tag" style="color:'+el.c+'">'+el.n+'属性 · 主'+MAIN_CN[el.main]+'</span>'+
-      '<span class="tag" style="color:var(--gold)">'+t.k+' · ×'+t.mul.toFixed(2)+'</span>'+
+      '<span class="tag" style="color:'+qc+'">'+t.k+' · ×'+t.mul.toFixed(2)+'</span>'+
     '</div>'+
     '<div style="margin-top:10px;font-size:12px;color:var(--soft);line-height:1.8">被动：'+el.p+'<br>真身持续 '+t.tb+' 回合</div>';
 }
@@ -1464,7 +1468,7 @@ function renderCharacter(){
   var sec = $('#cSecond');
   if(S.second){
     sec.style.display = 'block';
-    sec.innerHTML = '次修 · <b style="color:'+EL[S.second.el].c+'">'+S.second.name+'</b> <span style="color:var(--mut2)">（'+EL[S.second.el].n+'系 · '+TIERS[S.second.tierIdx].k+'）</span>';
+    sec.innerHTML = '次修 · <b style="color:'+qcol(S.second.tierIdx)+'">'+S.second.name+'</b> <span style="color:var(--mut2)">（'+EL[S.second.el].n+'系 · '+TIERS[S.second.tierIdx].k+'）</span>';
   }else{ sec.style.display = 'none'; }
 
   $('#cPower').textContent = fmt(p.base);
@@ -1680,10 +1684,10 @@ function renderCodex(){
   for(var i=TIERS.length-1;i>=0;i--){
     var t = TIERS[i];
     var names = POOL[i].map(function(pk){
-      return '<span style="color:'+EL[pk[1]].c+'">'+pk[0]+'</span>';
+      return '<span style="color:'+qcol(i)+'">'+pk[0]+'</span>';
     }).join('、');
     html += '<div style="margin-bottom:7px;font-size:11px;line-height:1.9">'+
-      '<span style="color:var(--mut);letter-spacing:.1em">'+t.k+' ×'+t.mul.toFixed(2)+'</span><br>'+
+      '<span style="color:'+qcol(i)+';letter-spacing:.1em">'+t.k+' ×'+t.mul.toFixed(2)+'</span><br>'+
       names+'</div>';
   }
   var el = $('#codexList');
